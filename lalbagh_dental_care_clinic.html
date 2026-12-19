@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>লালবাগ ডেন্টাল কেয়ার ও ক্লিনিক | পুরান ঢাকা</title>
+    <meta name="description" content="লালবাগ ডেন্টাল কেয়ার ও ক্লিনিক - আধুনিক ডেন্টাল ও OPG এক্স-রে, ব্যথামুক্ত সুন্নতে খতনা, গাইনি, শিশু, চর্ম-যৌন ও ডায়াবেটিসের নির্ভরযোগ্য চিকিৎসা। কালাচাঁন টাওয়ারের ২য় তলা, পোস্তার ঢাল, পুরাতন ঢাকা।">
+
+    <!-- Google Fonts: Hind Siliguri (Headings) & Noto Sans Bengali (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            DEFAULT: '#0D47A1',
+                            light: '#1565C0',
+                            dark: '#0A357A',
+                        },
+                        trustGreen: {
+                            DEFAULT: '#1B8A5A',
+                            dark: '#146B45',
+                        },
+                        crimsonAccent: {
+                            DEFAULT: '#D32F2F',
+                            light: '#FFEBEE',
+                        },
+                        iceBlue: '#F4F8FB',
+                    },
+                    fontFamily: {
+                        heading: ['"Hind Siliguri"', 'sans-serif'],
+                        body: ['"Noto Sans Bengali"', '"Hind Siliguri"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        /* Subtle Medical Pattern for Hero */
+        .hero-bg {
+            background-color: #F4F8FB;
+            background-image: radial-gradient(rgba(13, 71, 161, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Interactive Before/After Comparison Slider */
+        .ba-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+            border-right: 3px solid #FFFFFF;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.25);
+        }
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            background: #0D47A1;
+            color: #FFFFFF;
+            border: 3px solid #FFFFFF;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(13, 71, 161, 0.45);
+            cursor: ew-resize;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .ba-range {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: ew-resize;
+            z-index: 30;
+            margin: 0;
+        }
+
+        /* Toast Notification */
+        #toast {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased pb-16 md:pb-0">
+
+    <!-- ==================== TOP INFO STRIP ==================== -->
+    <div class="bg-royal text-white text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-amber-300 shrink-0"></i>
+                <span>কালাচাঁন টাওয়ারের ২য় তলা, লালবাগ শাহী মসজিদের দক্ষিণ পাশে, পোস্তার ঢাল, পুরাতন ঢাকা</span>
+            </div>
+            <div class="flex items-center gap-2 font-semibold shrink-0">
+                <i class="fa-solid fa-phone-volume text-emerald-300"></i>
+                <span>সরাসরি সিরিয়াল:</span>
+                <a href="tel:01711270278" class="hover:underline text-emerald-200">01711-270278</a>,
+                <a href="tel:01977220330" class="hover:underline text-emerald-200">01977-220330</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-blue-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-royal text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+                        <i class="fa-solid fa-tooth text-xl"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-heading font-bold text-lg sm:text-xl text-crimsonAccent">লালবাগ ডেন্টাল কেয়ার ও ক্লিনিক</span>
+                        <span class="block text-xs text-gray-500 font-medium">Lalbagh Dental Care & Clinic</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-7 font-heading font-semibold text-gray-700">
+                    <a href="#home" class="hover:text-royal transition-colors">হোম</a>
+                    <a href="#services" class="hover:text-royal transition-colors">সেবাসমূহ</a>
+                    <a href="#results" class="hover:text-royal transition-colors">চিকিৎসার ফলাফল</a>
+                    <a href="#contact" class="hover:text-royal transition-colors">যোগাযোগ</a>
+                </nav>
+
+                <!-- Header CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#appointment" class="hidden sm:inline-flex items-center gap-2 bg-royal hover:bg-royal-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>সিরিয়াল নিন</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl text-royal hover:bg-iceBlue transition-colors">
+                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+            <div class="px-4 py-4 space-y-2 font-heading font-semibold">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-iceBlue text-gray-800">হোম</a>
+                <a href="#services" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-iceBlue text-gray-800">সেবাসমূহ</a>
+                <a href="#results" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-iceBlue text-gray-800">চিকিৎসার ফলাফল</a>
+                <a href="#appointment" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-iceBlue text-royal">অনলাইনে সিরিয়াল নিন</a>
+                <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl hover:bg-iceBlue text-gray-800">যোগাযোগ ও ঠিকানা</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-bg py-12 lg:py-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white border border-blue-200 text-royal font-heading font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-5">
+                        <i class="fa-solid fa-shield-heart text-crimsonAccent"></i>
+                        <span>পুরান ঢাকার বিশ্বস্ত ডেন্টাল ও ফ্যামিলি ক্লিনিক</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-gray-900 leading-tight mb-5">
+                        আপনার ও আপনার পরিবারের <span class="text-royal">সুস্থ হাসি ও নিরাপদ স্বাস্থ্যসেবা</span> এক ছাদের নিচে
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        আধুনিক ডেন্টাল ও OPG এক্স-রে, ব্যথামুক্ত সুন্নতে খতনা, গাইনি, শিশু, চর্ম-যৌন ও ডায়াবেটিসের নির্ভরযোগ্য চিকিৎসা।
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#appointment" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-royal hover:bg-royal-dark text-white font-heading font-semibold text-base sm:text-lg px-8 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span>অনলাইনে সিরিয়াল নিন</span>
+                        </a>
+                        <a href="tel:01711270278" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-trustGreen hover:bg-trustGreen-dark text-white font-heading font-semibold text-base sm:text-lg px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>সরাসরি কল করুন: 01711-270278</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Visual Card (Clean Dental Illustration with Floating Badges) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <div class="bg-white rounded-3xl shadow-2xl border border-blue-100 p-6 sm:p-8 text-center relative overflow-hidden">
+                            <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-royal via-trustGreen to-crimsonAccent"></div>
+                            
+                            <!-- Clean Dental SVG Illustration -->
+                            <div class="w-44 h-44 mx-auto my-4 rounded-full bg-iceBlue flex items-center justify-center border-4 border-white shadow-inner">
+                                <svg viewBox="0 0 120 120" class="w-28 h-28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Dental Care Icon">
+                                    <circle cx="60" cy="60" r="54" fill="#E3F2FD"/>
+                                    <path d="M40 34C31 34 26 42 26 51C26 62 32 70 35 81C37 88 39 95 44 95C49 95 50 84 53 76C55 71 57 70 60 70C63 70 65 71 67 76C70 84 71 95 76 95C81 95 83 88 85 81C88 70 94 62 94 51C94 42 89 34 80 34C73 34 68 38 64 40C62 41 58 41 56 40C52 38 47 34 40 34Z" fill="#FFFFFF" stroke="#0D47A1" stroke-width="4" stroke-linejoin="round"/>
+                                    <path d="M44 46C40 46 37 49 37 54" stroke="#90CAF9" stroke-width="3.5" stroke-linecap="round"/>
+                                    <circle cx="88" cy="28" r="9" fill="#1B8A5A"/>
+                                    <path d="M84 28L87 31L92 25" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+
+                            <h3 class="font-heading font-bold text-xl text-royal">আধুনিক ও জীবাণুমুক্ত পরিবেশ</h3>
+                            <p class="text-sm text-gray-600 mt-1">অভিজ্ঞ চিকিৎসকদের তত্ত্বাবধানে নিরাপদ ও সাশ্রয়ী চিকিৎসাসেবা</p>
+                        </div>
+
+                        <!-- Floating Badge 1: OPG X-Ray -->
+                        <div class="absolute -top-4 -left-3 sm:-left-6 bg-white border border-blue-200 shadow-lg rounded-2xl px-4 py-2.5 flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-blue-50 text-royal flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-x-ray text-base"></i>
+                            </div>
+                            <span class="font-heading font-bold text-xs sm:text-sm text-gray-800">আধুনিক OPG এক্স-রে সুবিধা</span>
+                        </div>
+
+                        <!-- Floating Badge 2: Cosmetic Khatna -->
+                        <div class="absolute -bottom-4 -right-2 sm:-right-5 bg-white border border-emerald-200 shadow-lg rounded-2xl px-4 py-2.5 flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-emerald-50 text-trustGreen flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-shield text-base"></i>
+                            </div>
+                            <span class="font-heading font-bold text-xs sm:text-sm text-gray-800">নিরাপদ কসমেটিক খতনা</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUICK TRUST BAR ==================== -->
+    <section class="relative -mt-6 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-blue-50 flex items-center gap-4 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-x-ray text-xl"></i>
+                </div>
+                <span class="font-heading font-bold text-gray-800">আধুনিক OPG এক্স-রে</span>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-blue-50 flex items-center gap-4 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-trustGreen flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-hand-holding-medical text-xl"></i>
+                </div>
+                <span class="font-heading font-bold text-gray-800">রক্তপাতবিহীন খতনা</span>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-blue-50 flex items-center gap-4 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-red-50 text-crimsonAccent flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-baby text-xl"></i>
+                </div>
+                <span class="font-heading font-bold text-gray-800">গাইনি ও শিশু সেবা</span>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-md border border-blue-50 flex items-center gap-4 hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-map-location-dot text-xl"></i>
+                </div>
+                <span class="font-heading font-bold text-gray-800">সহজ লোকেশন: পোস্তার ঢাল</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6 CORE SERVICES GRID ==================== -->
+    <section id="services" class="py-16 lg:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-iceBlue text-royal font-heading font-semibold text-sm px-4 py-1 rounded-full mb-3">আমাদের সেবাসমূহ</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-900">সম্পূর্ণ পরিবারের জন্য <span class="text-royal">নির্ভরযোগ্য চিকিৎসা</span></h2>
+                <p class="text-gray-600 mt-3">দাঁত ও মুখের আধুনিক চিকিৎসা থেকে শুরু করে সাধারণ ও জটিল রোগের পরামর্শ একই ছাদের নিচে।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-200 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-royal group-hover:bg-royal group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-tooth text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-gray-900 mb-2">ডেন্টাল কেয়ার ও অর্থোডন্টিক্স</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        বড়-ছোট সকলের দাঁত ও মুখের চিকিৎসা; বাঁকা-তেড়া, উঁচু-নিচু ও ফাঁকা দাঁতের ব্রেসেস/ক্লিপ চিকিৎসা।
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-200 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-royal group-hover:bg-royal group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-x-ray text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-gray-900 mb-2">দাঁতের ডিজিটাল এক্স-রে (OPG)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        নিখুঁত রোগ নির্ণয়ের জন্য আধুনিক OPG ও ডেন্টাল এক্স-রে সুবিধা।
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-red-200 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-red-50 text-crimsonAccent group-hover:bg-crimsonAccent group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-kit-medical text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-gray-900 mb-2">জিহ্বা ও মুখের ক্যান্সার/ঘা চিকিৎসা</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        জিহ্বা, মাড়ি বা গালের ভেতরের অংশে দীর্ঘমেয়াদি ঘা বা মুখের ক্যান্সারের অপারেশন ও চিকিৎসা।
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-emerald-200 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-trustGreen group-hover:bg-trustGreen group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-gray-900 mb-2">সুন্নতে খতনা (মুসলমানি)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        স্বাস্থ্যসম্মত, নিরাপদ, রক্তপাতবিহীন, ডিভাইস কসমেটিকস ও ব্যথামুক্ত খতনা।
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-200 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-royal group-hover:bg-royal group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-person-pregnant text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-gray-900 mb-2">গাইনি ও গর্ভধারণ সেবা</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        মায়েদের গর্ভকালীন চেকআপ ও স্ত্রীরোগ সংক্রান্ত সকল চিকিৎসা।
+                    </p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-emerald-200 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-trustGreen group-hover:bg-trustGreen group-hover:text-white flex items-center justify-center mb-5 transition-colors">
+                        <i class="fa-solid fa-stethoscope text-2xl"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-gray-900 mb-2">শিশু, মেডিসিন, ডায়াবেটিস ও চর্ম-যৌন</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        জ্বর, ঠান্ডা, কাশি, হাঁপানি, ডায়াবেটিস ও চর্ম-যৌন রোগের নিয়মিত পরামর্শ।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE BEFORE / AFTER SHOWCASE ==================== -->
+    <section id="results" class="py-16 lg:py-20 bg-iceBlue">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block bg-white border border-blue-200 text-royal font-heading font-semibold text-sm px-4 py-1 rounded-full mb-3">চিকিৎসার ফলাফল</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-900">বাঁকা দাঁত থেকে <span class="text-royal">সুন্দর ও পরিপাটি হাসি</span></h2>
+                <p class="text-gray-600 mt-2 text-sm sm:text-base">মাঝের বাটনটি ডানে-বামে স্লাইড করে চিকিৎসার আগে ও পরের পার্থক্য দেখুন</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-xl border border-blue-100">
+                <div class="ba-container rounded-2xl aspect-[16/9] sm:aspect-[2/1] bg-gray-100">
+                    
+                    <!-- AFTER Layer (Bottom / Full Width) -->
+                    <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50 to-blue-50 relative">
+                        <span class="absolute top-3 right-3 sm:top-4 sm:right-4 bg-trustGreen text-white font-heading font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full shadow">
+                            চিকিৎসার পরে (সুন্দর ও পরিপাটি হাসি)
+                        </span>
+                        <svg viewBox="0 0 600 260" class="w-full h-full max-w-xl px-4" xmlns="http://www.w3.org/2000/svg" aria-label="After Dental Alignment">
+                            <!-- Healthy Gum Top -->
+                            <path d="M90 120 Q300 40 510 120 L510 140 L90 140 Z" fill="#F48FB1" opacity="0.65"/>
+                            <!-- Aligned Straight Teeth -->
+                            <g fill="#FFFFFF" stroke="#0D47A1" stroke-width="2.5">
+                                <rect x="135" y="102" width="44" height="58" rx="10"/>
+                                <rect x="183" y="100" width="48" height="62" rx="10"/>
+                                <rect x="235" y="98" width="58" height="66" rx="10"/>
+                                <rect x="297" y="98" width="58" height="66" rx="10"/>
+                                <rect x="359" y="100" width="48" height="62" rx="10"/>
+                                <rect x="411" y="102" width="44" height="58" rx="10"/>
+                            </g>
+                            <!-- Sparkle accents -->
+                            <path d="M270 72 L274 82 L284 86 L274 90 L270 100 L266 90 L256 86 L266 82 Z" fill="#1B8A5A"/>
+                            <path d="M405 68 L408 75 L415 78 L408 81 L405 88 L402 81 L395 78 L402 75 Z" fill="#F59E0B"/>
+                            <text x="300" y="212" text-anchor="middle" fill="#1B8A5A" font-size="20" font-weight="700" font-family="Hind Siliguri, sans-serif">নিখুঁত অ্যালাইনমেন্ট ও আত্মবিশ্বাসী হাসি</text>
+                        </svg>
+                    </div>
+
+                    <!-- BEFORE Layer (Top / Clipped Width) -->
+                    <div id="ba-before-layer" class="ba-before bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center">
+                        <span class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-crimsonAccent text-white font-heading font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full shadow z-10 whitespace-nowrap">
+                            চিকিৎসার আগে (বাঁকা-তেড়া দাঁত)
+                        </span>
+                        <div class="w-full h-full flex items-center justify-center" style="min-width: 100vw; max-width: 960px;">
+                            <svg viewBox="0 0 600 260" class="w-full h-full max-w-xl px-4" xmlns="http://www.w3.org/2000/svg" aria-label="Before Dental Alignment">
+                                <!-- Gum Top -->
+                                <path d="M90 122 Q300 50 510 122 L510 142 L90 142 Z" fill="#E57373" opacity="0.55"/>
+                                <!-- Misaligned Crooked Teeth -->
+                                <g fill="#FFF9E6" stroke="#8D6E63" stroke-width="2.5">
+                                    <rect x="132" y="106" width="44" height="54" rx="8" transform="rotate(-14 154 133)"/>
+                                    <rect x="178" y="92" width="48" height="60" rx="8" transform="rotate(11 202 122)"/>
+                                    <rect x="234" y="108" width="54" height="62" rx="8" transform="rotate(-9 261 139)"/>
+                                    <rect x="302" y="96" width="54" height="64" rx="8" transform="rotate(13 329 128)"/>
+                                    <rect x="364" y="110" width="46" height="56" rx="8" transform="rotate(-12 387 138)"/>
+                                    <rect x="415" y="98" width="44" height="56" rx="8" transform="rotate(15 437 126)"/>
+                                </g>
+                                <text x="300" y="212" text-anchor="middle" fill="#D32F2F" font-size="20" font-weight="700" font-family="Hind Siliguri, sans-serif">অসম ও বাঁকা-তেড়া দাঁতের অবস্থান</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Draggable Handle Visual -->
+                    <div id="ba-handle" class="ba-handle">
+                        <i class="fa-solid fa-arrows-left-right text-sm"></i>
+                    </div>
+
+                    <!-- Range Input Controller -->
+                    <input type="range" id="ba-slider" min="10" max="90" value="50" aria-label="Before and After Comparison Slider" class="ba-range">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== APPOINTMENT BOOKING FORM ==================== -->
+    <section id="appointment" class="py-16 lg:py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-blue-100 overflow-hidden">
+                <div class="bg-royal text-white p-6 sm:p-8 text-center">
+                    <span class="inline-block bg-white/15 text-blue-100 text-xs font-heading font-semibold px-3.5 py-1 rounded-full mb-2">সহজ ও দ্রুত বুকিং</span>
+                    <h2 class="text-2xl sm:text-3xl font-heading font-bold">অনলাইনে সিরিয়াল নিন</h2>
+                    <p class="text-blue-100 text-sm sm:text-base mt-1">নিচের ফর্মটি পূরণ করে সরাসরি WhatsApp-এ আপনার সিরিয়াল কনফার্ম করুন</p>
+                </div>
+
+                <form id="booking-form" class="p-6 sm:p-10 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="patient-name" class="block font-heading font-semibold text-gray-800 mb-1.5">রোগীর নাম *</label>
+                            <input type="text" id="patient-name" required placeholder="আপনার পূর্ণ নাম লিখুন"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="patient-phone" class="block font-heading font-semibold text-gray-800 mb-1.5">মোবাইল নম্বর *</label>
+                            <input type="tel" id="patient-phone" required placeholder="017XX-XXXXXX"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="service-select" class="block font-heading font-semibold text-gray-800 mb-1.5">কোন সেবার জন্য আসবেন? *</label>
+                            <select id="service-select" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all">
+                                <option value="ডেন্টাল কেয়ার ও অর্থোডন্টিক্স">ডেন্টাল কেয়ার ও অর্থোডন্টিক্স</option>
+                                <option value="দাঁতের ডিজিটাল এক্স-রে (OPG)">দাঁতের ডিজিটাল এক্স-রে (OPG)</option>
+                                <option value="জিহ্বা ও মুখের ক্যান্সার/ঘা চিকিৎসা">জিহ্বা ও মুখের ক্যান্সার/ঘা চিকিৎসা</option>
+                                <option value="সুন্নতে খতনা (মুসলমানি)">সুন্নতে খতনা (মুসলমানি)</option>
+                                <option value="গাইনি ও গর্ভধারণ সেবা">গাইনি ও গর্ভধারণ সেবা</option>
+                                <option value="শিশু, মেডিসিন, ডায়াবেটিস ও চর্ম-যৌন">শিশু, মেডিসিন, ডায়াবেটিস ও চর্ম-যৌন</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="preferred-date" class="block font-heading font-semibold text-gray-800 mb-1.5">পছন্দের তারিখ *</label>
+                            <input type="date" id="preferred-date" required
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Privacy Note -->
+                    <div class="flex items-center gap-2.5 bg-iceBlue text-royal px-4 py-3 rounded-xl text-xs sm:text-sm font-medium border border-blue-100">
+                        <i class="fa-solid fa-lock text-base shrink-0"></i>
+                        <span>আপনার সকল তথ্য ও রোগের বিবরণ সম্পূর্ণ গোপন রাখা হয়।</span>
+                    </div>
+
+                    <button type="submit" class="w-full bg-trustGreen hover:bg-trustGreen-dark text-white font-heading font-bold text-lg py-3.5 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>WhatsApp-এ সিরিয়াল কনফার্ম করুন</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOCATION, CONTACT & EMBEDDED MAP ==================== -->
+    <footer id="contact" class="bg-slate-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Contact Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <h3 class="font-heading font-bold text-2xl sm:text-3xl text-white flex items-center gap-2.5">
+                            <span class="w-10 h-10 rounded-lg bg-crimsonAccent text-white flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-tooth"></i>
+                            </span>
+                            লালবাগ ডেন্টাল কেয়ার ও ক্লিনিক
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-2">পুরান ঢাকার বিশ্বস্ত ডেন্টাল, এক্স-রে ও ফ্যামিলি স্বাস্থ্যসেবা কেন্দ্র।</p>
+                    </div>
+
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <div class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-location-dot text-crimsonAccent text-xl mt-1 shrink-0"></i>
+                            <div>
+                                <span class="block font-heading font-bold text-white">ক্লিনিকের ঠিকানা:</span>
+                                <span class="text-slate-300 leading-relaxed">কালাচাঁন টাওয়ারের ২য় তলা, লালবাগ শাহী মসজিদের দক্ষিণ পাশে, পোস্তার ঢাল, পুরাতন ঢাকা (লালবাগ কেল্লার মোড়ের কাছে)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <i class="fa-solid fa-phone-volume text-emerald-400 text-xl mt-1 shrink-0"></i>
+                            <div>
+                                <span class="block font-heading font-bold text-white">সিরিয়ালের নম্বর:</span>
+                                <div class="flex flex-wrap gap-x-4 gap-y-1 mt-0.5 font-semibold">
+                                    <a href="tel:01711270278" class="text-emerald-300 hover:underline">01711-270278</a>
+                                    <a href="tel:01977220330" class="text-emerald-300 hover:underline">01977-220330</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="https://wa.me/8801711270278" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 bg-trustGreen hover:bg-trustGreen-dark text-white font-heading font-semibold px-6 py-3 rounded-full shadow transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>সরাসরি WhatsApp-এ মেসেজ দিন</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Google Map Embed -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl overflow-hidden shadow-lg border border-slate-700 h-72 sm:h-80 bg-slate-800">
+                        <iframe
+                            title="Lalbagh Shahi Mosque & Postar Dhal Map"
+                            src="https://maps.google.com/maps?q=Lalbagh%20Shahi%20Mosque,%20Postar%20Dhal,%20Old%20Dhaka&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full border-0"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-6 text-center text-xs sm:text-sm text-slate-400">
+                <p>&copy; ২০২৬ লালবাগ ডেন্টাল কেয়ার ও ক্লিনিক | সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MOBILE STICKY BOTTOM BAR ==================== -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-gray-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] px-3 py-2.5">
+        <div class="grid grid-cols-2 gap-3">
+            <a href="tel:01711270278" class="flex items-center justify-center gap-2 bg-royal text-white font-heading font-semibold text-sm py-2.5 rounded-xl shadow-sm active:scale-95 transition-transform">
+                <i class="fa-solid fa-phone"></i>
+                <span>কল করুন (01711-270278)</span>
+            </a>
+            <a href="#appointment" class="flex items-center justify-center gap-2 bg-trustGreen text-white font-heading font-semibold text-sm py-2.5 rounded-xl shadow-sm active:scale-95 transition-transform">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>WhatsApp / সিরিয়াল</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-24 right-4 z-50 max-w-sm bg-trustGreen text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none translate-y-2">
+        <i class="fa-solid fa-circle-check text-xl shrink-0"></i>
+        <span id="toast-message" class="text-sm font-medium">আপনার সিরিয়াল অনুরোধ প্রস্তুত হয়েছে! WhatsApp খুলছে...</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-xmark');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-xmark');
+            });
+        });
+
+        // Interactive Before/After Slider Logic
+        const baSlider = document.getElementById('ba-slider');
+        const baBeforeLayer = document.getElementById('ba-before-layer');
+        const baHandle = document.getElementById('ba-handle');
+
+        function updateBeforeAfter(value) {
+            baBeforeLayer.style.width = value + '%';
+            baHandle.style.left = value + '%';
+        }
+
+        baSlider.addEventListener('input', (e) => {
+            updateBeforeAfter(e.target.value);
+        });
+
+        // Set default date to today for Appointment Form
+        const preferredDateInput = document.getElementById('preferred-date');
+        const today = new Date().toISOString().split('T')[0];
+        preferredDateInput.value = today;
+        preferredDateInput.min = today;
+
+        // Show sleek toast notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+            }, 4000);
+        }
+
+        // Handle Appointment Form Submission -> Toast + Open WhatsApp Safely
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('patient-name').value.trim();
+            const phone = document.getElementById('patient-phone').value.trim();
+            const service = document.getElementById('service-select').value;
+            const date = document.getElementById('preferred-date').value;
+
+            const message = `আসসালামু আলাইকুম, আমি লালবাগ ডেন্টাল কেয়ার ও ক্লিনিকে সিরিয়াল নিতে চাই।\n\nরোগীর নাম: ${name}\nমোবাইল নম্বর: ${phone}\nসেবা: ${service}\nপছন্দের তারিখ: ${date}`;
+            const whatsappUrl = `https://wa.me/8801711270278?text=${encodeURIComponent(message)}`;
+
+            showToast('আপনার সিরিয়ালের তথ্য প্রস্তুত হয়েছে! WhatsApp-এ পাঠানো হচ্ছে...');
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+    </script>
+</body>
+</html>
