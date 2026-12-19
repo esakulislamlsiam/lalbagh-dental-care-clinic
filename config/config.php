@@ -55,4 +55,6 @@ const CLINIC_CONFIG = [
     'admin_password'    => 'lalbagh@270278',
     'doctor_portrait'   => 'assets/images/doctor-portrait.jpg',
     'clinic_banner'     => 'assets/images/clinic-banner.jpg',
+    'teeth_before'      => 'assets/images/teeth-before.jpg',
+    'teeth_after'       => 'assets/images/teeth-after.jpg',
 ];

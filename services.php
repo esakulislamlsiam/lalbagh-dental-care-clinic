@@ -13,34 +13,34 @@ $services   = get_clinic_services();
 require __DIR__ . '/includes/header.php';
 ?>
 
-<section class="py-12 lg:py-20 bg-iceBlue">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="inline-block bg-white border border-blue-200 text-royal font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3"><?= e(t('servicesTag')) ?></span>
-            <h1 class="text-3xl sm:text-4xl font-heading font-bold text-gray-900"><?= t('servicesHeading') ?></h1>
-            <p class="text-gray-600 mt-2 text-sm sm:text-base"><?= e(t('servicesSub')) ?></p>
+<section class="py-12 lg:py-16 bg-paper">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div>
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-navy"><?= e(t('servicesTag')) ?></span>
+            <h1 class="text-3xl sm:text-4xl font-heading font-bold text-ink mt-1"><?= e(t('servicesHeading')) ?></h1>
+            <p class="text-inkMuted mt-2 text-sm sm:text-base"><?= e(t('servicesSub')) ?></p>
         </div>
 
-        <div class="max-w-3xl mx-auto mb-10 space-y-4">
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        <div class="space-y-4">
+            <div class="relative max-w-xl">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                 <input id="service-search-input" type="search"
                        placeholder="<?= is_bn() ? 'সেবা বা রোগের নাম লিখুন (যেমন: OPG, খতনা, গাইনি, দাঁত)...' : 'Search service (e.g. OPG, braces, gynecology)...' ?>"
-                       class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-blue-200 shadow-sm focus:border-royal outline-none text-sm">
+                       class="w-full pl-10 pr-4 py-3 rounded-lg bg-white border border-paperBorder focus:border-navy outline-none text-sm">
             </div>
-            <div class="flex flex-wrap justify-center gap-2">
-                <button type="button" data-filter-cat="all" class="px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-semibold bg-royal text-white shadow-sm">
+            <div class="flex flex-wrap gap-2">
+                <button type="button" data-filter-cat="all" class="px-3.5 py-1.5 rounded-lg text-xs font-heading font-semibold bg-navy text-white">
                     <?= is_bn() ? 'সকল সেবা' : 'All Services' ?>
                 </button>
                 <?php foreach ($services as $srv): ?>
-                    <button type="button" data-filter-cat="<?= e($srv['id']) ?>" class="px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-semibold bg-white text-gray-700 border border-blue-100">
+                    <button type="button" data-filter-cat="<?= e($srv['id']) ?>" class="px-3.5 py-1.5 rounded-lg text-xs font-heading font-semibold bg-white text-inkMuted border border-paperBorder">
                         <?= e(is_bn() ? $srv['title_bn'] : $srv['title_en']) ?>
                     </button>
                 <?php endforeach; ?>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white border border-paperBorder rounded-xl divide-y divide-paperBorder">
             <?php foreach ($services as $srv):
                 $title = is_bn() ? $srv['title_bn'] : $srv['title_en'];
                 $desc  = is_bn() ? $srv['desc_bn'] : $srv['desc_en'];
@@ -48,24 +48,26 @@ require __DIR__ . '/includes/header.php';
                 $kw    = $title . ' ' . $desc . ' ' . implode(' ', $tags) . ' ' . $srv['title_bn'] . ' ' . $srv['title_en'];
             ?>
                 <div data-service-card data-category="<?= e($srv['id']) ?>" data-keywords="<?= e($kw) ?>"
-                     class="bg-white rounded-3xl p-6 shadow-sm hover:shadow-xl border border-blue-50 transition-all group flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl <?= e($srv['icon_cls']) ?> flex items-center justify-center mb-5 transition-colors">
-                            <i class="<?= e($srv['icon']) ?> text-2xl"></i>
-                        </div>
-                        <h2 class="font-heading font-bold text-xl text-gray-900 mb-2"><?= e($title) ?></h2>
-                        <p class="text-gray-600 text-sm leading-relaxed mb-4"><?= e($desc) ?></p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <?php foreach ($tags as $tg): ?>
-                                <span class="text-xs bg-iceBlue text-royal px-2.5 py-1 rounded-full font-medium"><?= e($tg) ?></span>
-                            <?php endforeach; ?>
+                     class="p-6 sm:p-8 flex flex-col sm:flex-row gap-5 items-start">
+                    <div class="w-12 h-12 rounded-lg <?= e($srv['icon_cls']) ?> flex items-center justify-center shrink-0">
+                        <i class="<?= e($srv['icon']) ?> text-xl"></i>
+                    </div>
+                    <div class="flex-1 space-y-2.5">
+                        <h2 class="font-heading font-bold text-xl text-ink"><?= e($title) ?></h2>
+                        <p class="text-sm text-inkMuted leading-relaxed"><?= e($desc) ?></p>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <div class="flex flex-wrap gap-1.5">
+                                <?php foreach ($tags as $tg): ?>
+                                    <span class="text-xs bg-paper border border-paperBorder text-inkMuted px-2.5 py-0.5 rounded"><?= e($tg) ?></span>
+                                <?php endforeach; ?>
+                            </div>
+                            <a href="<?= e(page_url('appointment', ['service' => $srv['id']])) ?>"
+                               class="inline-flex items-center gap-1.5 bg-navy hover:bg-navy-dark text-white font-heading font-semibold text-xs px-4 py-2 rounded-lg transition-colors">
+                                <span><?= is_bn() ? 'সিরিয়াল নিন' : 'Book Serial' ?></span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
-                    <a href="<?= e(page_url('appointment', ['service' => $srv['id']])) ?>"
-                       class="inline-flex items-center justify-center gap-2 bg-royal hover:bg-royal-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full transition-all">
-                        <span><?= is_bn() ? 'সিরিয়াল নিন' : 'Book Serial' ?></span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
                 </div>
             <?php endforeach; ?>
         </div>

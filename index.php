@@ -7,259 +7,231 @@ require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/includes/storage.php';
 require_once __DIR__ . '/includes/services_data.php';
 
-$activePage = 'home';
-$pageTitle  = t('brandName') . ' | ' . (is_bn() ? 'পুরান ঢাকা' : 'Old Dhaka');
-$services   = get_clinic_services();
-$faqs       = get_clinic_faqs();
-$portrait   = asset_url(CLINIC_CONFIG['doctor_portrait']);
-$bannerImg  = asset_url(CLINIC_CONFIG['clinic_banner']);
+$activePage  = 'home';
+$pageTitle   = t('brandName') . ' | ' . t('brandSub');
+$services    = get_clinic_services();
+$faqs        = get_clinic_faqs();
+$portrait    = asset_url(CLINIC_CONFIG['doctor_portrait']);
+$bannerImg   = asset_url(CLINIC_CONFIG['clinic_banner']);
+$teethBefore = asset_url(CLINIC_CONFIG['teeth_before']);
+$teethAfter  = asset_url(CLINIC_CONFIG['teeth_after']);
 
 require __DIR__ . '/includes/header.php';
 ?>
 
-<!-- ==================== HERO SECTION ==================== -->
-<section class="hero-bg py-12 lg:py-20 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 text-center lg:text-left">
-                <div class="inline-flex items-center gap-2 bg-white border border-blue-200 text-royal font-heading font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-5">
-                    <i class="fa-solid fa-shield-heart text-crimsonAccent"></i>
+<!-- ==================== WARM HUMAN HERO ==================== -->
+<section class="py-10 lg:py-16 bg-paper border-b border-paperBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 text-xs font-heading font-semibold text-navy bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-md">
+                    <i class="fa-solid fa-location-dot text-brickAlert"></i>
                     <span><?= e(t('heroBadge')) ?></span>
                 </div>
 
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-bold text-gray-900 leading-tight mb-5">
+                <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-bold text-ink leading-[1.24]">
                     <?= t('heroTitle') ?>
                 </h1>
 
-                <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                <p class="text-base sm:text-lg text-inkMuted leading-relaxed max-w-2xl">
                     <?= e(t('heroDesc')) ?>
                 </p>
 
-                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
-                    <a href="#home-booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-royal hover:bg-royal-dark text-white font-heading font-semibold text-base px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div class="bg-white border border-paperBorder rounded-lg p-3.5">
+                        <span class="text-[11px] text-inkMuted block"><?= is_bn() ? 'ডিজিটাল এক্স-রে' : 'Digital Imaging' ?></span>
+                        <strong class="text-sm font-heading text-ink"><?= is_bn() ? 'ক্লিনিকেই OPG এক্স-রে' : 'In-Clinic OPG X-Ray' ?></strong>
+                    </div>
+                    <div class="bg-white border border-paperBorder rounded-lg p-3.5">
+                        <span class="text-[11px] text-inkMuted block"><?= is_bn() ? 'সুন্নতে খতনা' : 'Circumcision' ?></span>
+                        <strong class="text-sm font-heading text-ink"><?= is_bn() ? 'রক্তপাতবিহীন ডিভাইস খতনা' : 'Bloodless Device Method' ?></strong>
+                    </div>
+                    <div class="bg-white border border-paperBorder rounded-lg p-3.5">
+                        <span class="text-[11px] text-inkMuted block"><?= is_bn() ? 'পারিবারিক সেবা' : 'Family Care' ?></span>
+                        <strong class="text-sm font-heading text-navy"><?= is_bn() ? 'গাইনি, শিশু ও মেডিসিন' : 'Gyne, Child & Medicine' ?></strong>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#home-booking" class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-heading font-semibold text-sm sm:text-base px-6 py-3 rounded-lg transition-colors">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span><?= e(t('heroCtaBook')) ?></span>
                     </a>
-                    <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-trustGreen hover:bg-trustGreen-dark text-white font-heading font-semibold text-base px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                    <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-brickAlert border border-brickAlert/40 font-heading font-semibold text-sm sm:text-base px-5 py-3 rounded-lg transition-colors">
                         <i class="fa-solid fa-phone"></i>
                         <span><?= e(t('heroCtaCall')) ?></span>
                     </a>
-                    <a href="<?= e(page_url('track')) ?>" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-royal font-heading font-semibold text-sm px-4 py-3 rounded-full hover:bg-white/80 transition-all">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <span><?= e(t('heroCtaTrack')) ?></span>
+                    <a href="<?= e(page_url('track')) ?>" class="inline-flex items-center gap-1.5 text-inkMuted hover:text-navy font-heading font-semibold text-sm px-3 py-2">
+                        <span><?= e(t('heroCtaTrack')) ?> →</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Doctor Studio Portrait Card -->
-            <div class="lg:col-span-5 flex justify-center">
-                <div class="relative w-full max-w-sm">
-                    <div class="absolute -inset-4 bg-gradient-to-tr from-royal/20 via-blue-100 to-emerald-100 rounded-[2.5rem] blur-md opacity-80"></div>
-                    <div class="relative bg-white rounded-[2rem] shadow-2xl border border-blue-100 p-3.5">
-                        <div class="relative rounded-2xl overflow-hidden bg-iceBlue aspect-[3/4] border border-blue-50">
-                            <img src="<?= e($portrait) ?>"
-                                 alt="<?= e(t('brandName')) ?>"
-                                 class="doctor-portrait w-full h-full object-cover object-top">
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-royal-dark/95 via-royal/70 to-transparent pt-14 pb-4 px-4 text-white text-center">
-                                <h3 class="font-heading font-bold text-lg"><?= e(t('doctorTitle')) ?></h3>
-                                <p class="text-xs text-blue-100 mt-0.5"><?= e(t('brandName')) ?></p>
-                            </div>
-                        </div>
-
-                        <div class="absolute -top-3 -left-3 sm:-left-6 bg-white border border-blue-200 shadow-lg rounded-2xl px-3.5 py-2 flex items-center gap-2">
-                            <div class="w-8 h-8 rounded-full bg-blue-50 text-royal flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-x-ray text-sm"></i>
-                            </div>
-                            <span class="font-heading font-bold text-xs text-gray-800"><?= is_bn() ? 'আধুনিক OPG এক্স-রে' : 'Digital OPG X-Ray' ?></span>
-                        </div>
-
-                        <div class="absolute -bottom-3 -right-2 sm:-right-5 bg-white border border-emerald-200 shadow-lg rounded-2xl px-3.5 py-2 flex items-center gap-2">
-                            <div class="w-8 h-8 rounded-full bg-emerald-50 text-trustGreen flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-user-shield text-sm"></i>
-                            </div>
-                            <span class="font-heading font-bold text-xs text-gray-800"><?= is_bn() ? 'নিরাপদ কসমেটিক খতনা' : 'Cosmetic Khatna' ?></span>
-                        </div>
+            <!-- Candid Real Clinic Portrait Card with Clean Caption Below -->
+            <div class="lg:col-span-5">
+                <figure class="bg-white border border-paperBorder rounded-xl p-3 shadow-sm max-w-sm mx-auto">
+                    <div class="overflow-hidden rounded-lg aspect-[3/4] bg-slate-100">
+                        <img src="<?= e($portrait) ?>"
+                             alt="<?= e(t('brandName')) ?>"
+                             class="w-full h-full object-cover object-top">
                     </div>
-                </div>
+                    <figcaption class="pt-3 px-1 pb-1">
+                        <strong class="block font-heading text-base text-ink"><?= e(t('doctorTitle')) ?></strong>
+                        <span class="block text-xs text-inkMuted mt-0.5"><?= e(t('doctorSubtitle')) ?></span>
+                    </figcaption>
+                </figure>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ==================== QUICK TRUST BAR ==================== -->
-<section class="relative -mt-6 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 shadow-md border border-blue-50 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0"><i class="fa-solid fa-x-ray text-xl"></i></div>
-            <span class="font-heading font-bold text-gray-800"><?= is_bn() ? 'আধুনিক OPG এক্স-রে' : 'Modern OPG X-Ray' ?></span>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-md border border-blue-50 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-trustGreen flex items-center justify-center shrink-0"><i class="fa-solid fa-hand-holding-medical text-xl"></i></div>
-            <span class="font-heading font-bold text-gray-800"><?= is_bn() ? 'রক্তপাতবিহীন খতনা' : 'Bloodless Circumcision' ?></span>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-md border border-blue-50 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-red-50 text-crimsonAccent flex items-center justify-center shrink-0"><i class="fa-solid fa-baby text-xl"></i></div>
-            <span class="font-heading font-bold text-gray-800"><?= is_bn() ? 'গাইনি ও শিশু সেবা' : 'Gynecology & Pediatrics' ?></span>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-md border border-blue-50 flex items-center gap-4">
-            <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal flex items-center justify-center shrink-0"><i class="fa-solid fa-map-location-dot text-xl"></i></div>
-            <span class="font-heading font-bold text-gray-800"><?= is_bn() ? 'সহজ লোকেশন: পোস্তার ঢাল' : 'Postar Dhal, Old Dhaka' ?></span>
-        </div>
-    </div>
-</section>
-
-<!-- ==================== 6 CORE SERVICES GRID ==================== -->
-<section id="services" class="py-14 lg:py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="inline-block bg-iceBlue text-royal font-heading font-semibold text-sm px-4 py-1 rounded-full mb-3"><?= e(t('servicesTag')) ?></span>
-            <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-900"><?= t('servicesHeading') ?></h2>
-            <p class="text-gray-600 mt-3"><?= e(t('servicesSub')) ?></p>
+<!-- ==================== EDITORIAL NUMBERED SERVICES SECTION ==================== -->
+<section id="services" class="py-14 lg:py-16 bg-white border-b border-paperBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-navy"><?= e(t('servicesTag')) ?></span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-bold text-ink leading-snug"><?= e(t('servicesHeading')) ?></h2>
+            <p class="text-sm text-inkMuted leading-relaxed"><?= e(t('servicesSub')) ?></p>
+            <div class="bg-paper border border-paperBorder rounded-xl p-4 space-y-1.5">
+                <span class="text-xs text-inkMuted block"><?= is_bn() ? 'সিরিয়াল ও তথ্যের জন্য' : 'Serial & Helpline' ?></span>
+                <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="block font-heading font-bold text-base text-brickAlert hover:underline">
+                    <?= e(CLINIC_CONFIG['phone_primary_fmt']) ?>
+                </a>
+                <a href="tel:<?= e(CLINIC_CONFIG['phone_sec']) ?>" class="block font-heading font-bold text-sm text-navy hover:underline">
+                    <?= e(CLINIC_CONFIG['phone_sec_fmt']) ?>
+                </a>
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-8 divide-y divide-paperBorder bg-white border border-paperBorder rounded-xl">
             <?php foreach ($services as $srv):
                 $title = is_bn() ? $srv['title_bn'] : $srv['title_en'];
                 $desc  = is_bn() ? $srv['desc_bn'] : $srv['desc_en'];
                 $tags  = is_bn() ? $srv['tags_bn'] : $srv['tags_en'];
             ?>
-                <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-gray-100 hover:border-blue-200 transition-all group flex flex-col justify-between">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl <?= e($srv['icon_cls']) ?> flex items-center justify-center mb-5 transition-colors">
-                            <i class="<?= e($srv['icon']) ?> text-2xl"></i>
-                        </div>
-                        <h3 class="font-heading font-bold text-xl text-gray-900 mb-2"><?= e($title) ?></h3>
-                        <p class="text-gray-600 text-sm leading-relaxed mb-4"><?= e($desc) ?></p>
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            <?php foreach ($tags as $tg): ?>
-                                <span class="text-[11px] bg-iceBlue text-royal font-medium px-2.5 py-0.5 rounded-full"><?= e($tg) ?></span>
-                            <?php endforeach; ?>
+                <div class="p-6 sm:p-7 flex flex-col sm:flex-row gap-5 items-start">
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="font-heading font-bold text-sm text-navy"><?= e(is_bn() ? $srv['num'] : str_replace(['০','১','২','৩','৪','৫','৬'], ['0','1','2','3','4','5','6'], $srv['num'])) ?></span>
+                        <div class="w-11 h-11 rounded-lg <?= e($srv['icon_cls']) ?> flex items-center justify-center">
+                            <i class="<?= e($srv['icon']) ?> text-lg"></i>
                         </div>
                     </div>
-                    <a href="<?= e(page_url('appointment', ['service' => $srv['id']])) ?>"
-                       class="inline-flex items-center gap-1.5 text-royal font-heading font-bold text-sm hover:underline">
-                        <span><?= is_bn() ? 'এই সেবায় সিরিয়াল নিন' : 'Book This Service' ?></span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
+                    <div class="flex-1 space-y-2">
+                        <h3 class="font-heading font-bold text-lg text-ink"><?= e($title) ?></h3>
+                        <p class="text-sm text-inkMuted leading-relaxed"><?= e($desc) ?></p>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <div class="flex flex-wrap gap-1.5">
+                                <?php foreach ($tags as $tg): ?>
+                                    <span class="text-xs bg-paper border border-paperBorder text-inkMuted px-2.5 py-0.5 rounded"><?= e($tg) ?></span>
+                                <?php endforeach; ?>
+                            </div>
+                            <a href="<?= e(page_url('appointment', ['service' => $srv['id']])) ?>"
+                               class="text-xs font-heading font-bold text-navy hover:underline whitespace-nowrap">
+                                <?= is_bn() ? 'সিরিয়াল নিন →' : 'Book Serial →' ?>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             <?php endforeach; ?>
         </div>
     </div>
 </section>
 
-<!-- ==================== INTERACTIVE BEFORE / AFTER SHOWCASE ==================== -->
-<section id="results" class="py-16 bg-iceBlue">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-            <span class="inline-block bg-white border border-blue-200 text-royal font-heading font-semibold text-sm px-4 py-1 rounded-full mb-3"><?= e(t('resultsTag')) ?></span>
-            <h2 class="text-3xl sm:text-4xl font-heading font-bold text-gray-900"><?= t('resultsHeading') ?></h2>
-            <p class="text-gray-600 mt-2 text-sm sm:text-base"><?= e(t('resultsSub')) ?></p>
+<!-- ==================== REAL CLINICAL BEFORE / AFTER TEETH SLIDER ==================== -->
+<section id="results" class="py-14 lg:py-16 bg-paper border-b border-paperBorder">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-navy"><?= e(t('resultsTag')) ?></span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-bold text-ink"><?= t('resultsHeading') ?></h2>
+            <p class="text-sm text-inkMuted"><?= e(t('resultsSub')) ?></p>
         </div>
 
-        <div class="bg-white rounded-3xl p-4 sm:p-6 shadow-xl border border-blue-100">
-            <div class="ba-container rounded-2xl aspect-[16/9] sm:aspect-[2/1] bg-gray-100">
-                <div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-emerald-50 to-blue-50 relative">
-                    <span class="absolute top-3 right-3 sm:top-4 sm:right-4 bg-trustGreen text-white font-heading font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full shadow">
-                        <?= is_bn() ? 'চিকিৎসার পরে (সুন্দর ও পরিপাটি হাসি)' : 'After Treatment (Aligned Smile)' ?>
+        <div class="bg-white rounded-xl p-3 sm:p-4 border border-paperBorder shadow-sm">
+            <div id="ba-container" class="ba-container rounded-lg aspect-[16/9] bg-slate-900">
+                <!-- AFTER Layer (Bottom / Aligned Teeth) -->
+                <div class="ba-after-layer">
+                    <img src="<?= e($teethAfter) ?>" alt="<?= is_bn() ? 'চিকিৎসার পরে সুন্দর ও সোজা দাঁত' : 'After orthodontic braces alignment' ?>" class="w-full h-full object-cover">
+                    <span class="absolute top-3 right-3 sm:top-4 sm:right-4 bg-clinicGreen text-white font-heading font-bold text-xs px-3 py-1.5 rounded-md shadow">
+                        <?= is_bn() ? 'চিকিৎসার পরে (সুন্দর ও সোজা দাঁত)' : 'After Treatment (Aligned Smile)' ?>
                     </span>
-                    <svg viewBox="0 0 600 260" class="w-full h-full max-w-xl px-4" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M90 120 Q300 40 510 120 L510 140 L90 140 Z" fill="#F48FB1" opacity="0.65"/>
-                        <g fill="#FFFFFF" stroke="#0D47A1" stroke-width="2.5">
-                            <rect x="135" y="102" width="44" height="58" rx="10"/>
-                            <rect x="183" y="100" width="48" height="62" rx="10"/>
-                            <rect x="235" y="98" width="58" height="66" rx="10"/>
-                            <rect x="297" y="98" width="58" height="66" rx="10"/>
-                            <rect x="359" y="100" width="48" height="62" rx="10"/>
-                            <rect x="411" y="102" width="44" height="58" rx="10"/>
-                        </g>
-                        <path d="M270 72 L274 82 L284 86 L274 90 L270 100 L266 90 L256 86 L266 82 Z" fill="#1B8A5A"/>
-                        <path d="M405 68 L408 75 L415 78 L408 81 L405 88 L402 81 L395 78 L402 75 Z" fill="#F59E0B"/>
-                    </svg>
                 </div>
 
-                <div id="ba-before-layer" class="ba-before bg-gradient-to-br from-rose-50 to-amber-50 flex items-center justify-center">
-                    <span class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-crimsonAccent text-white font-heading font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full shadow z-10 whitespace-nowrap">
+                <!-- BEFORE Layer (Top / Clipped via clip-path so alignment is pixel-identical) -->
+                <div class="ba-before-layer">
+                    <img src="<?= e($teethBefore) ?>" alt="<?= is_bn() ? 'চিকিৎসার আগে বাঁকা-তেড়া দাঁত' : 'Before orthodontic braces alignment' ?>" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-brickAlert text-white font-heading font-bold text-xs px-3 py-1.5 rounded-md shadow">
                         <?= is_bn() ? 'চিকিৎসার আগে (বাঁকা-তেড়া দাঁত)' : 'Before (Crooked Teeth)' ?>
                     </span>
-                    <div class="w-full h-full flex items-center justify-center" style="min-width: 100vw; max-width: 960px;">
-                        <svg viewBox="0 0 600 260" class="w-full h-full max-w-xl px-4" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M90 122 Q300 50 510 122 L510 142 L90 142 Z" fill="#E57373" opacity="0.55"/>
-                            <g fill="#FFF9E6" stroke="#8D6E63" stroke-width="2.5">
-                                <rect x="132" y="106" width="44" height="54" rx="8" transform="rotate(-14 154 133)"/>
-                                <rect x="178" y="92" width="48" height="60" rx="8" transform="rotate(11 202 122)"/>
-                                <rect x="234" y="108" width="54" height="62" rx="8" transform="rotate(-9 261 139)"/>
-                                <rect x="302" y="96" width="54" height="64" rx="8" transform="rotate(13 329 128)"/>
-                                <rect x="364" y="110" width="46" height="56" rx="8" transform="rotate(-12 387 138)"/>
-                                <rect x="415" y="98" width="44" height="56" rx="8" transform="rotate(15 437 126)"/>
-                            </g>
-                        </svg>
-                    </div>
                 </div>
 
-                <div id="ba-handle" class="ba-handle"><i class="fa-solid fa-arrows-left-right text-sm"></i></div>
-                <input type="range" id="ba-slider" min="10" max="90" value="50" aria-label="Before and After Comparison" class="ba-range">
+                <div class="ba-divider"></div>
+                <div class="ba-handle"><i class="fa-solid fa-arrows-left-right text-sm"></i></div>
+                <input type="range" id="ba-slider" min="8" max="92" value="50" aria-label="Before and After Comparison" class="ba-range">
             </div>
+            <p class="text-xs text-inkMuted text-center mt-3">
+                <?= is_bn() ? 'বাঁকা, উঁচু-নিচু ও ফাঁকা দাঁতের অর্থোডন্টিক্স (ব্রেসেস/ক্লিপ) চিকিৎসার বাস্তব পরিবর্তন' : 'Real orthodontic alignment transformation with braces & clips' ?>
+            </p>
         </div>
     </div>
 </section>
 
-<!-- ==================== CLINIC BANNER & SPECIAL NOTICE ==================== -->
-<section class="py-14 bg-white border-b border-blue-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<!-- ==================== CLINIC BANNER & BUILDING NOTICE ==================== -->
+<section class="py-14 bg-white border-b border-paperBorder">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7">
-            <div class="bg-iceBlue p-3 rounded-3xl border border-blue-100 shadow-md">
-                <img src="<?= e($bannerImg) ?>" alt="<?= e(t('brandName')) ?> Banner" class="w-full rounded-2xl object-cover shadow-sm">
+            <div class="bg-paper p-2.5 rounded-xl border border-paperBorder">
+                <img src="<?= e($bannerImg) ?>" alt="<?= e(t('brandName')) ?> Banner" class="w-full rounded-lg shadow-sm">
             </div>
         </div>
         <div class="lg:col-span-5 space-y-4">
-            <span class="inline-block bg-blue-50 text-royal font-heading font-semibold text-xs px-3.5 py-1 rounded-full">
-                <?= is_bn() ? 'ক্লিনিক তথ্য ও বিশেষ বিজ্ঞপ্তি' : 'Clinic Information & Notice' ?>
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-navy">
+                <?= is_bn() ? 'ক্লিনিক ভবন বিজ্ঞপ্তি' : 'Clinic Building Notice' ?>
             </span>
-            <h2 class="text-2xl sm:text-3xl font-heading font-bold text-gray-900">
+            <h2 class="text-2xl font-heading font-bold text-ink">
                 <?= is_bn() ? 'ক্লিনিক ভবনে ফ্ল্যাট বিক্রয় তথ্য' : 'Residential Flat Sale Notice' ?>
             </h2>
-            <p class="text-sm text-gray-600">
-                <?= is_bn() ? 'ঠিকানা: ২৭৯ জগন্নাথ সাহা রোড, লালবাগ কেল্লার মোড়ের কাছে' : 'Location: 279 Jagannath Saha Road, Near Lalbagh Fort Crossing' ?>
+            <p class="text-sm text-inkMuted">
+                <?= is_bn() ? 'ঠিকানা: ২৭৯ জগন্নাথ সাহা রোড, লালবাগ কেল্লার মোড়ের কাছে' : 'Address: 279 Jagannath Saha Road, Near Lalbagh Fort Crossing' ?>
             </p>
-            <ul class="space-y-2 text-sm text-gray-700">
-                <li><i class="fa-solid fa-check text-trustGreen mr-2"></i><?= is_bn() ? 'রাজউকের প্ল্যান অনুযায়ী নির্মাণ করা' : 'Constructed per RAJUK approved plan' ?></li>
-                <li><i class="fa-solid fa-check text-trustGreen mr-2"></i><?= is_bn() ? 'সপ্তম তলার সামনের অংশে ১টি ফ্ল্যাট' : '1 Front-side Flat on 7th Floor' ?></li>
-                <li><i class="fa-solid fa-check text-trustGreen mr-2"></i><?= is_bn() ? 'তৃতীয় তলার সামনে ও পিছনে ২টি ফ্ল্যাট' : '2 Flats (Front & Back) on 3rd Floor' ?></li>
-                <li><i class="fa-solid fa-check text-trustGreen mr-2"></i><?= is_bn() ? 'নিচ তলার পিছনের অংশে ১টি ফ্ল্যাট' : '1 Back-side Flat on Ground Floor' ?></li>
-                <li><i class="fa-solid fa-check text-trustGreen mr-2"></i><?= is_bn() ? 'প্রতিটি ফ্ল্যাটে সরকারি গ্যাস লাইন আছে' : 'Government gas line connected in every flat' ?></li>
+            <ul class="space-y-2 text-sm text-inkMuted">
+                <li><i class="fa-solid fa-check text-clinicGreen mr-2"></i><?= is_bn() ? 'রাজউকের প্ল্যান অনুযায়ী নির্মাণ করা' : 'Constructed per RAJUK approved plan' ?></li>
+                <li><i class="fa-solid fa-check text-clinicGreen mr-2"></i><?= is_bn() ? 'সপ্তম তলার সামনের অংশে ১টি ফ্ল্যাট' : '1 Front-side Flat on 7th Floor' ?></li>
+                <li><i class="fa-solid fa-check text-clinicGreen mr-2"></i><?= is_bn() ? 'তৃতীয় তলার সামনে ও পিছনে ২টি ফ্ল্যাট' : '2 Flats (Front & Back) on 3rd Floor' ?></li>
+                <li><i class="fa-solid fa-check text-clinicGreen mr-2"></i><?= is_bn() ? 'নিচ তলার পিছনের অংশে ১টি ফ্ল্যাট' : '1 Back-side Flat on Ground Floor' ?></li>
+                <li><i class="fa-solid fa-check text-clinicGreen mr-2"></i><?= is_bn() ? 'প্রতিটি ফ্ল্যাটে সরকারি গ্যাস লাইন আছে' : 'Government gas line in every flat' ?></li>
             </ul>
-            <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="inline-flex items-center gap-2 bg-royal text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-full shadow">
+            <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="inline-flex items-center gap-2 bg-navy hover:bg-navy-dark text-white font-heading font-semibold text-sm px-5 py-2.5 rounded-lg">
                 <i class="fa-solid fa-phone"></i>
-                <span><?= is_bn() ? 'বিস্তারিত জানতে কল: 01711-270278' : 'Call for Details: 01711-270278' ?></span>
+                <span><?= is_bn() ? 'বিস্তারিত জানতে: 01711-270278' : 'Call for Details: 01711-270278' ?></span>
             </a>
         </div>
     </div>
 </section>
 
-<!-- ==================== SMART APPOINTMENT BOOKING ==================== -->
-<section id="home-booking" class="py-16 bg-iceBlue">
+<!-- ==================== PAPER-SLIP APPOINTMENT BOOKING ==================== -->
+<section id="home-booking" class="py-14 bg-paper border-b border-paperBorder">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <?php require __DIR__ . '/includes/booking_widget.php'; ?>
     </div>
 </section>
 
-<!-- ==================== FAQ ACCORDION ==================== -->
-<section class="py-16 bg-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-            <span class="inline-block bg-iceBlue text-royal font-heading font-semibold text-xs px-4 py-1 rounded-full mb-3">FAQ</span>
-            <h2 class="text-3xl font-heading font-bold text-gray-900">
-                <?= is_bn() ? 'সাধারণ <span class="text-royal">প্রশ্ন ও উত্তর</span>' : 'Frequently Asked <span class="text-royal">Questions</span>' ?>
+<!-- ==================== CLEAN LINED FAQ ==================== -->
+<section class="py-14 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-navy">FAQ</span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-bold text-ink mt-1">
+                <?= is_bn() ? 'রোগীদের সাধারণ প্রশ্ন ও উত্তর' : 'Common Patient Questions' ?>
             </h2>
         </div>
-        <div class="space-y-3">
+        <div class="bg-paper border border-paperBorder rounded-xl divide-y divide-paperBorder">
             <?php foreach ($faqs as $idx => $faq): ?>
-                <div class="bg-iceBlue rounded-2xl border border-blue-100 overflow-hidden">
-                    <button type="button" data-faq-btn class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-gray-900 hover:text-royal">
+                <div>
+                    <button type="button" data-faq-btn class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-heading font-bold text-ink hover:text-navy">
                         <span><?= e(is_bn() ? $faq['q_bn'] : $faq['q_en']) ?></span>
-                        <i class="fa-solid fa-chevron-down faq-icon text-royal transition-transform <?= $idx === 0 ? 'rotate-180' : '' ?>"></i>
+                        <i class="fa-solid fa-chevron-down faq-icon text-xs text-navy transition-transform <?= $idx === 0 ? 'rotate-180' : '' ?>"></i>
                     </button>
-                    <div class="px-6 pb-5 text-sm text-gray-700 leading-relaxed <?= $idx === 0 ? '' : 'hidden' ?>">
+                    <div class="px-6 pb-5 text-sm text-inkMuted leading-relaxed <?= $idx === 0 ? '' : 'hidden' ?>">
                         <?= e(is_bn() ? $faq['a_bn'] : $faq['a_en']) ?>
                     </div>
                 </div>

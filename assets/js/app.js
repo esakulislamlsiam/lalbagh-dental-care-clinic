@@ -18,15 +18,12 @@
         });
     }
 
-    // 2. Interactive Before / After Slider
+    // 2. Interactive Before / After Slider (CSS clip-path variable --pos)
     const baSlider = document.getElementById('ba-slider');
-    const baBeforeLayer = document.getElementById('ba-before-layer');
-    const baHandle = document.getElementById('ba-handle');
-    if (baSlider && baBeforeLayer && baHandle) {
+    const baContainer = document.getElementById('ba-container');
+    if (baSlider && baContainer) {
         baSlider.addEventListener('input', (e) => {
-            const val = e.target.value + '%';
-            baBeforeLayer.style.width = val;
-            baHandle.style.left = val;
+            baContainer.style.setProperty('--pos', e.target.value + '%');
         });
     }
 
@@ -125,23 +122,25 @@
                 const card = bookingForm.closest('.bg-white.rounded-3xl');
                 if (card) {
                     card.innerHTML = `
-                        <div class="p-6 sm:p-10 text-center space-y-5">
-                            <div class="w-16 h-16 rounded-full bg-emerald-100 text-trustGreen mx-auto flex items-center justify-center text-3xl">
-                                <i class="fa-solid fa-circle-check"></i>
+                        <div class="p-6 sm:p-8 space-y-5">
+                            <div class="pb-4 border-b border-dashed border-slate-300 flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs font-semibold text-navy">${lang === 'bn' ? 'লালবাগ ডেন্টাল কেয়ার ও ক্লিনিক' : 'Lalbagh Dental Care & Clinic'}</span>
+                                    <h3 class="font-heading font-bold text-xl text-ink">${lang === 'bn' ? 'আপনার সিরিয়াল স্লিপ' : 'Your Serial Slip'}</h3>
+                                </div>
+                                <strong class="text-xl font-heading text-brickAlert">#${String(token).padStart(2, '0')}</strong>
                             </div>
-                            <h3 class="font-heading font-bold text-2xl text-royal">${lang === 'bn' ? 'আপনার সিরিয়াল টোকেন তৈরি হয়েছে!' : 'Serial Token Confirmed!'}</h3>
-                            <div class="max-w-md mx-auto bg-iceBlue border-2 border-dashed border-royal/40 rounded-2xl p-5 text-left space-y-2 text-sm">
-                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'সিরিয়াল কোড:' : 'Serial Code:'}</span><strong class="text-royal text-base">${serialCode}</strong></div>
-                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'রোগীর নাম:' : 'Patient:'}</span><strong>${name}</strong></div>
-                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'মোবাইল:' : 'Phone:'}</span><strong>${phone}</strong></div>
-                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'সেবা:' : 'Service:'}</span><strong>${service}</strong></div>
-                                <div class="flex justify-between"><span class="text-gray-500">${lang === 'bn' ? 'তারিখ ও সময়:' : 'Date & Slot:'}</span><strong>${date} (${slotText})</strong></div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs">${lang === 'bn' ? 'সিরিয়াল কোড' : 'Serial Code'}</span><strong class="text-navy">${serialCode}</strong></div>
+                                <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs">${lang === 'bn' ? 'রোগীর নাম' : 'Patient'}</span><strong>${name}</strong></div>
+                                <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs">${lang === 'bn' ? 'মোবাইল' : 'Phone'}</span><strong>${phone}</strong></div>
+                                <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs">${lang === 'bn' ? 'তারিখ ও সময়' : 'Date & Slot'}</span><strong>${date} (${slotText})</strong></div>
                             </div>
-                            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-trustGreen text-white font-heading font-bold px-6 py-3 rounded-xl shadow">
-                                    <i class="fa-brands fa-whatsapp text-xl"></i><span>${lang === 'bn' ? 'WhatsApp-এ পাঠান' : 'Send via WhatsApp'}</span>
+                            <div class="flex flex-wrap gap-3">
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-clinicGreen text-white font-heading font-bold text-sm px-5 py-2.5 rounded-lg">
+                                    <i class="fa-brands fa-whatsapp text-base"></i><span>${lang === 'bn' ? 'WhatsApp-এ পাঠান' : 'Send via WhatsApp'}</span>
                                 </a>
-                                <button onclick="window.print()" class="inline-flex items-center justify-center gap-2 bg-white border border-royal text-royal font-heading font-semibold px-6 py-3 rounded-xl">
+                                <button onclick="window.print()" class="inline-flex items-center gap-2 bg-white border border-paperBorder text-ink font-heading font-semibold text-sm px-5 py-2.5 rounded-lg">
                                     <i class="fa-solid fa-print"></i><span>${lang === 'bn' ? 'প্রিন্ট করুন' : 'Print Slip'}</span>
                                 </button>
                             </div>
@@ -167,13 +166,13 @@
                 }</div>`;
             } else {
                 box.innerHTML = matches.map((m) => `
-                    <div class="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="bg-white border border-paperBorder rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <span class="text-xs font-bold bg-iceBlue text-royal px-3 py-1 rounded-full">${m.serial_code}</span>
-                            <h4 class="font-heading font-bold text-lg mt-2">${m.name} (${m.phone})</h4>
-                            <p class="text-sm text-gray-600">${m.service} • ${m.date} (${m.time_slot})</p>
+                            <span class="text-xs font-bold text-navy">${m.serial_code}</span>
+                            <h4 class="font-heading font-bold text-lg text-ink mt-1">${m.name} (${m.phone})</h4>
+                            <p class="text-sm text-inkMuted">${m.service} • ${m.date} (${m.time_slot})</p>
                         </div>
-                        <span class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                        <span class="inline-flex px-3 py-1 rounded text-xs font-bold bg-amber-100 text-amber-800">
                             ${lang === 'bn' ? 'অপেক্ষমাণ (Pending)' : 'Pending Review'}
                         </span>
                     </div>`).join('');
