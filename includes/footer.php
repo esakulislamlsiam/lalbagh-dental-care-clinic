@@ -53,11 +53,22 @@ $addrText   = is_bn() ? (string) clinic_cfg('address_bn', CLINIC_CONFIG['address
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
                 <p><?= e(t('footerCopy')) ?></p>
-                <?php if (!$isStatic): ?>
-                    <a href="admin.php" class="hover:text-amber-300 font-semibold">
-                        <i class="fa-solid fa-sliders mr-1"></i><?= is_bn() ? 'ক্লিনিক অ্যাডমিন ড্যাশবোর্ড' : 'Clinic Admin Dashboard' ?>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://wa.me/8801631293505" target="_blank" rel="noopener noreferrer"
+                       aria-label="Design and Developed by Zayvik (WhatsApp 01631293505)"
+                       class="inline-flex items-center gap-2 text-slate-200 hover:text-white transition-opacity group">
+                        <span><?= is_bn() ? 'ডিজাইন ও ডেভলপড বাই' : 'Design & Developed by' ?></span>
+                        <span class="inline-flex items-center bg-white/95 group-hover:bg-white px-2 py-0.5 rounded shadow-sm transition-colors">
+                            <img src="<?= e(asset_url('assets/images/zayvik-logo.png')) ?>" alt="Zayvik" width="70" height="24" decoding="async" class="h-4 sm:h-[18px] w-auto object-contain">
+                        </span>
                     </a>
-                <?php endif; ?>
+                    <?php if (!$isStatic): ?>
+                        <span class="text-slate-600">|</span>
+                        <a href="admin.php" class="hover:text-amber-300 font-semibold">
+                            <i class="fa-solid fa-sliders mr-1"></i><?= is_bn() ? 'ক্লিনিক অ্যাডমিন ড্যাশবোর্ড' : 'Clinic Admin Dashboard' ?>
+                        </a>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
     </footer>

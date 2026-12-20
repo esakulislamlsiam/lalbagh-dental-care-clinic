@@ -19,6 +19,7 @@ $waIntl     = (string) clinic_cfg('whatsapp_intl', CLINIC_CONFIG['whatsapp_intl'
     <title><?= e($pageTitle) ?></title>
     <meta name="description" content="<?= e(t('brandName') . ' — ' . t('heroDesc')) ?>">
 
+    <link rel="icon" type="image/png" href="<?= e(asset_url('assets/images/logo.png')) ?>">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,51 +201,52 @@ $waIntl     = (string) clinic_cfg('whatsapp_intl', CLINIC_CONFIG['whatsapp_intl'
 
     <!-- Sticky Header Navbar -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-paperBorder no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between py-3 gap-3">
-                <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-3 min-w-0">
-                    <div class="w-10 h-10 rounded-lg bg-navy text-white flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-tooth text-lg"></i>
-                    </div>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-2.5 sm:py-3 gap-3">
+                <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-2.5 sm:gap-3 shrink-0 min-w-0 group">
+                    <img src="<?= e(asset_url('assets/images/logo.png')) ?>"
+                         alt="<?= e(t('brandName')) ?>"
+                         width="44" height="44" decoding="async"
+                         class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-contain bg-white border border-paperBorder p-0.5 shrink-0 shadow-xs">
                     <div class="leading-tight min-w-0">
-                        <span class="block font-heading font-bold text-base sm:text-xl text-brickAlert truncate"><?= e(t('brandName')) ?></span>
-                        <span class="block text-xs text-inkMuted truncate"><?= e(t('brandSub')) ?></span>
+                        <span class="block font-heading font-bold text-[13.5px] sm:text-base xl:text-[17px] text-brickAlert whitespace-nowrap"><?= e(t('brandName')) ?></span>
+                        <span class="block text-[11px] sm:text-xs text-inkMuted whitespace-nowrap"><?= e(t('brandSub')) ?></span>
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex items-center space-x-5 font-heading font-semibold text-sm text-inkMuted">
-                    <a href="<?= e(page_url('home')) ?>" class="nav-link <?= $activePage === 'home' ? 'active' : '' ?> hover:text-navy"><?= e(t('navHome')) ?></a>
-                    <a href="<?= e(page_url('home')) ?>#clinic-info" class="nav-link hover:text-navy"><?= is_bn() ? 'ক্লিনিক তথ্য' : 'Clinic Info' ?></a>
-                    <a href="<?= e(page_url('services')) ?>" class="nav-link <?= $activePage === 'services' ? 'active' : '' ?> hover:text-navy"><?= e(t('navServices')) ?></a>
-                    <a href="<?= e(page_url('appointment')) ?>" class="nav-link <?= $activePage === 'appointment' ? 'active' : '' ?> hover:text-navy"><?= e(t('navAppointment')) ?></a>
-                    <a href="<?= e(page_url('track')) ?>" class="nav-link <?= $activePage === 'track' ? 'active' : '' ?> hover:text-navy"><?= e(t('navTrack')) ?></a>
-                    <a href="<?= e(page_url('contact')) ?>" class="nav-link <?= $activePage === 'contact' ? 'active' : '' ?> hover:text-navy"><?= e(t('navContact')) ?></a>
+                <nav class="hidden xl:flex items-center gap-5 font-heading font-semibold text-sm text-inkMuted shrink-0">
+                    <a href="<?= e(page_url('home')) ?>" class="nav-link whitespace-nowrap <?= $activePage === 'home' ? 'active' : '' ?> hover:text-navy"><?= e(t('navHome')) ?></a>
+                    <a href="<?= e(page_url('home')) ?>#clinic-info" class="nav-link whitespace-nowrap hover:text-navy"><?= is_bn() ? 'ক্লিনিক তথ্য' : 'Clinic Info' ?></a>
+                    <a href="<?= e(page_url('services')) ?>" class="nav-link whitespace-nowrap <?= $activePage === 'services' ? 'active' : '' ?> hover:text-navy"><?= is_bn() ? 'চিকিৎসা সেবা' : 'Services' ?></a>
+                    <a href="<?= e(page_url('appointment')) ?>" class="nav-link whitespace-nowrap <?= $activePage === 'appointment' ? 'active' : '' ?> hover:text-navy"><?= e(t('navAppointment')) ?></a>
+                    <a href="<?= e(page_url('track')) ?>" class="nav-link whitespace-nowrap <?= $activePage === 'track' ? 'active' : '' ?> hover:text-navy"><?= is_bn() ? 'সিরিয়াল যাচাই' : 'Track' ?></a>
+                    <a href="<?= e(page_url('contact')) ?>" class="nav-link whitespace-nowrap <?= $activePage === 'contact' ? 'active' : '' ?> hover:text-navy"><?= e(t('navContact')) ?></a>
                 </nav>
 
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <a href="https://wa.me/<?= e($waIntl) ?>" target="_blank" rel="noopener noreferrer"
-                       class="hidden sm:inline-flex items-center gap-1.5 bg-clinicGreen hover:bg-clinicGreen-dark text-white font-heading font-semibold text-xs px-3 py-2 rounded-lg transition-colors">
+                       class="hidden sm:inline-flex items-center gap-1.5 bg-clinicGreen hover:bg-clinicGreen-dark text-white font-heading font-semibold text-xs px-3 py-2 rounded-lg transition-colors whitespace-nowrap">
                         <i class="fa-brands fa-whatsapp text-sm"></i>
                         <span>WhatsApp</span>
                     </a>
                     <a href="<?= e(lang_switch_url(is_bn() ? 'en' : 'bn', $activePage)) ?>"
-                       class="inline-flex items-center gap-1.5 bg-paper hover:bg-slate-200 text-ink border border-paperBorder font-heading font-semibold text-xs px-3 py-2 rounded-lg transition-colors">
+                       class="inline-flex items-center gap-1 bg-paper hover:bg-slate-200 text-ink border border-paperBorder font-heading font-semibold text-[11px] sm:text-xs px-2.5 sm:px-3 py-2 rounded-lg transition-colors whitespace-nowrap">
                         <i class="fa-solid fa-globe text-navy"></i>
-                        <span><?= is_bn() ? 'English' : 'বাংলা' ?></span>
+                        <span><?= is_bn() ? 'EN' : 'বাংলা' ?></span>
                     </a>
-                    <a href="<?= e(page_url('appointment')) ?>" class="hidden md:inline-flex items-center gap-2 bg-navy hover:bg-navy-dark text-white font-heading font-semibold text-sm px-4 py-2 rounded-lg transition-colors">
+                    <a href="<?= e(page_url('appointment')) ?>" class="hidden md:inline-flex items-center gap-1.5 bg-navy hover:bg-navy-dark text-white font-heading font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-lg transition-colors whitespace-nowrap">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span><?= e(t('navCta')) ?></span>
                     </a>
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-ink hover:bg-paper transition-colors">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="xl:hidden p-2 rounded-lg text-ink hover:bg-paper transition-colors">
                         <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-paperBorder">
+        <!-- Mobile & Tablet Dropdown -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-paperBorder">
             <div class="px-4 py-3 space-y-1 font-heading font-semibold text-sm">
                 <a href="<?= e(page_url('home')) ?>" class="block px-3 py-2.5 rounded-lg hover:bg-paper"><?= e(t('navHome')) ?></a>
                 <a href="<?= e(page_url('home')) ?>#clinic-info" class="block px-3 py-2.5 rounded-lg hover:bg-paper"><?= is_bn() ? 'ক্লিনিক তথ্য' : 'Clinic Info' ?></a>

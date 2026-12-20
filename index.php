@@ -27,65 +27,29 @@ $hoursText   = is_bn() ? (string) clinic_cfg('hours_bn', CLINIC_CONFIG['hours_bn
 require __DIR__ . '/includes/header.php';
 ?>
 
-<!-- ==================== ১. ডায়নামিক ব্যানার স্লাইডার (আসবে যাবে) ==================== -->
-<section class="bg-paper border-b border-paperBorder py-8 lg:py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div id="ldc-hero-slider" class="hero-slider-viewport bg-white rounded-2xl border border-paperBorder shadow-sm p-5 sm:p-8 lg:p-10">
+<!-- ==================== ১. ডায়নামিক ডিজাইন ব্যানার স্লাইডার (আসবে যাবে) ==================== -->
+<section class="bg-paper border-b border-paperBorder py-5 sm:py-7 lg:py-8">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div id="ldc-hero-slider" class="hero-slider-viewport relative bg-white rounded-2xl border border-paperBorder shadow-sm overflow-hidden">
             <?php foreach ($sliders as $idx => $sl):
-                $badge = is_bn() ? ($sl['badge_bn'] ?? '') : ($sl['badge_en'] ?? '');
                 $title = is_bn() ? ($sl['title_bn'] ?? '') : ($sl['title_en'] ?? '');
-                $sub   = is_bn() ? ($sl['subtitle_bn'] ?? '') : ($sl['subtitle_en'] ?? '');
-                $cta   = is_bn() ? ($sl['cta_bn'] ?? t('heroCtaBook')) : ($sl['cta_en'] ?? t('heroCtaBook'));
                 $link  = $sl['cta_link'] ?? '#home-booking';
-                $img   = asset_url((string) ($sl['image'] ?? 'assets/images/clinic-banner.jpg'));
+                $img   = asset_url((string) ($sl['image'] ?? 'assets/images/banner-1.jpg'));
             ?>
                 <div class="hero-slide <?= $idx === 0 ? 'is-active' : '' ?>" data-slide-index="<?= $idx ?>">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                        <div class="lg:col-span-7 space-y-5">
-                            <?php if ($badge !== ''): ?>
-                                <div class="inline-flex items-center gap-2 text-xs font-heading font-semibold text-navy bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-md">
-                                    <i class="fa-solid fa-location-dot text-brickAlert"></i>
-                                    <span><?= e($badge) ?></span>
-                                </div>
-                            <?php endif; ?>
-
-                            <h1 class="text-2xl sm:text-4xl lg:text-[2.6rem] font-heading font-bold text-ink leading-[1.22]">
-                                <?= e($title) ?>
-                            </h1>
-
-                            <p class="text-sm sm:text-base lg:text-lg text-inkMuted leading-relaxed">
-                                <?= e($sub) ?>
-                            </p>
-
-                            <div class="flex flex-wrap items-center gap-3 pt-1">
-                                <a href="<?= e($link) ?>" class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-heading font-semibold text-sm sm:text-base px-5 py-3 rounded-lg transition-colors">
-                                    <i class="fa-regular fa-calendar-check"></i>
-                                    <span><?= e($cta) ?></span>
-                                </a>
-                                <a href="https://wa.me/<?= e($waIntl) ?>" target="_blank" rel="noopener noreferrer"
-                                   class="inline-flex items-center justify-center gap-2 bg-clinicGreen hover:bg-clinicGreen-dark text-white font-heading font-semibold text-sm sm:text-base px-5 py-3 rounded-lg transition-colors">
-                                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                                    <span><?= e(t('heroCtaWa')) ?></span>
-                                </a>
-                                <a href="tel:<?= e($phonePrim) ?>" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-brickAlert border border-brickAlert/40 font-heading font-semibold text-sm sm:text-base px-4 py-3 rounded-lg transition-colors">
-                                    <i class="fa-solid fa-phone"></i>
-                                    <span><?= e($phonePrimF) ?></span>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="lg:col-span-5">
-                            <div class="overflow-hidden rounded-xl border border-paperBorder bg-slate-100 aspect-[4/3] lg:aspect-[5/4]">
-                                <img src="<?= e($img) ?>" alt="<?= e($title) ?>" class="w-full h-full object-cover object-top">
-                            </div>
-                        </div>
-                    </div>
+                    <a href="<?= e($link) ?>" class="block focus:outline-none">
+                        <img src="<?= e($img) ?>"
+                             alt="<?= e($title) ?>"
+                             width="1560" height="540"
+                             decoding="async"
+                             class="w-full h-auto block object-cover">
+                    </a>
                 </div>
             <?php endforeach; ?>
 
-            <!-- Slider Controls -->
+            <!-- Bottom Dots & Prev / Next Arrows -->
             <?php if (count($sliders) > 1): ?>
-                <div class="mt-6 pt-4 border-t border-paperBorder flex items-center justify-between gap-4">
+                <div class="px-4 py-2.5 bg-white border-t border-paperBorder flex items-center justify-between gap-4">
                     <div class="flex items-center gap-2" role="tablist" aria-label="Slider Pagination">
                         <?php foreach ($sliders as $idx => $_sl): ?>
                             <button type="button" class="slider-dot <?= $idx === 0 ? 'is-active' : '' ?>"
@@ -94,11 +58,11 @@ require __DIR__ . '/includes/header.php';
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" id="slider-prev" aria-label="Previous slide"
-                                class="w-9 h-9 rounded-lg border border-paperBorder bg-paper hover:bg-slate-200 text-ink flex items-center justify-center">
+                                class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-paperBorder bg-paper hover:bg-slate-200 text-ink flex items-center justify-center transition">
                             <i class="fa-solid fa-chevron-left text-xs"></i>
                         </button>
                         <button type="button" id="slider-next" aria-label="Next slide"
-                                class="w-9 h-9 rounded-lg border border-paperBorder bg-paper hover:bg-slate-200 text-ink flex items-center justify-center">
+                                class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg border border-paperBorder bg-paper hover:bg-slate-200 text-ink flex items-center justify-center transition">
                             <i class="fa-solid fa-chevron-right text-xs"></i>
                         </button>
                     </div>
