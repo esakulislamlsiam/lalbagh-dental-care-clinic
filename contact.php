@@ -34,52 +34,71 @@ require __DIR__ . '/includes/header.php';
 <section class="py-12 lg:py-16 bg-paper">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
-            <span class="text-xs font-heading font-bold uppercase tracking-wider text-navy"><?= e(t('contactTag')) ?></span>
+            <span class="text-xs font-heading font-bold uppercase tracking-wider text-brickAlert"><?= e(t('contactTag')) ?></span>
             <h1 class="text-3xl font-heading font-bold text-ink mt-1"><?= e(t('contactHeading')) ?></h1>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div class="lg:col-span-5 bg-white rounded-xl p-6 sm:p-7 border border-paperBorder space-y-4">
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 border border-paperBorder shadow-sm space-y-5">
                 <h2 class="font-heading font-bold text-xl text-ink"><?= e(t('brandName')) ?></h2>
-                <div class="space-y-3 text-sm">
-                    <p><strong class="block text-ink"><?= is_bn() ? 'ক্লিনিকের ঠিকানা:' : 'Address:' ?></strong>
-                        <span class="text-inkMuted"><?= e(is_bn() ? CLINIC_CONFIG['address_bn'] : CLINIC_CONFIG['address_en']) ?></span>
-                    </p>
-                    <p><strong class="block text-ink"><?= is_bn() ? 'সিরিয়ালের নম্বর:' : 'Serial Numbers:' ?></strong>
-                        <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="text-brickAlert font-bold block"><?= e(CLINIC_CONFIG['phone_primary_fmt']) ?></a>
-                        <a href="tel:<?= e(CLINIC_CONFIG['phone_sec']) ?>" class="text-navy font-bold block"><?= e(CLINIC_CONFIG['phone_sec_fmt']) ?></a>
-                    </p>
-                    <p><strong class="block text-ink"><?= is_bn() ? 'সময়সূচি:' : 'Opening Hours:' ?></strong>
-                        <span class="text-inkMuted"><?= is_bn() ? 'প্রতিদিন সকাল ১০টা – রাত ১০টা' : 'Daily 10:00 AM – 10:00 PM' ?></span>
-                    </p>
+                <div class="space-y-4 text-sm">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot text-brickAlert shrink-0 mt-1"></i>
+                        <div>
+                            <strong class="block text-ink"><?= is_bn() ? 'ক্লিনিকের ঠিকানা:' : 'Address:' ?></strong>
+                            <span class="text-inkMuted"><?= e(is_bn() ? clinic_cfg('address_bn') : clinic_cfg('address_en')) ?></span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-phone text-navy shrink-0 mt-1"></i>
+                        <div>
+                            <strong class="block text-ink"><?= is_bn() ? 'সরাসরি কল ও সিরিয়াল:' : 'Direct Call & Serial:' ?></strong>
+                            <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>" class="text-brickAlert font-bold block mt-0.5 hover:underline"><?= e(clinic_cfg('phone_primary_fmt')) ?></a>
+                            <a href="tel:<?= e(clinic_cfg('phone_sec')) ?>" class="text-navy font-bold block mt-0.5 hover:underline"><?= e(clinic_cfg('phone_sec_fmt')) ?></a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-clock text-clinicGreen shrink-0 mt-1"></i>
+                        <div>
+                            <strong class="block text-ink"><?= is_bn() ? 'রোগী দেখার সময়:' : 'Opening Hours:' ?></strong>
+                            <span class="text-inkMuted"><?= e(is_bn() ? clinic_cfg('hours_bn') : clinic_cfg('hours_en')) ?></span>
+                        </div>
+                    </div>
                 </div>
-                <a href="https://wa.me/<?= e(CLINIC_CONFIG['whatsapp_intl']) ?>" target="_blank" rel="noopener noreferrer"
-                   class="w-full inline-flex items-center justify-center gap-2 bg-clinicGreen text-white font-heading font-bold text-sm py-3 rounded-lg">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span><?= is_bn() ? 'WhatsApp-এ মেসেজ দিন' : 'Message on WhatsApp' ?></span>
-                </a>
+                <div class="grid sm:grid-cols-2 gap-3 pt-2">
+                    <a href="tel:<?= e(clinic_cfg('phone_primary')) ?>"
+                       class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white font-heading font-bold text-sm py-3 rounded-xl transition">
+                        <i class="fa-solid fa-phone"></i>
+                        <span><?= is_bn() ? 'সরাসরি কল করুন' : 'Call Directly' ?></span>
+                    </a>
+                    <a href="https://wa.me/<?= e(clinic_cfg('whatsapp_intl')) ?>" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 bg-clinicGreen hover:bg-clinicGreen-dark text-white font-heading font-bold text-sm py-3 rounded-xl transition">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span><?= is_bn() ? 'WhatsApp মেসেজ' : 'WhatsApp Chat' ?></span>
+                    </a>
+                </div>
             </div>
 
-            <div class="lg:col-span-7 bg-white rounded-xl p-6 sm:p-7 border border-paperBorder space-y-4">
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-paperBorder shadow-sm space-y-4">
                 <h2 class="font-heading font-bold text-xl text-ink"><?= is_bn() ? 'সরাসরি বার্তা পাঠান' : 'Send a Message' ?></h2>
                 <?php if ($sentSuccess): ?>
-                    <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg p-4 text-sm">
+                    <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-4 text-sm font-semibold">
                         <?= is_bn() ? 'আপনার বার্তা পাঠানো হয়েছে! শীঘ্রই যোগাযোগ করা হবে।' : 'Message sent! We will contact you soon.' ?>
                     </div>
                 <?php elseif ($errorMsg !== ''): ?>
-                    <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg p-4 text-sm"><?= e($errorMsg) ?></div>
+                    <div class="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-4 text-sm font-semibold"><?= e($errorMsg) ?></div>
                 <?php endif; ?>
 
                 <form id="ldc-contact-form" method="POST" action="<?= e(page_url('contact')) ?>" class="space-y-4">
                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                     <input type="hidden" name="action" value="send_contact">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input type="text" name="name" required placeholder="<?= is_bn() ? 'আপনার নাম *' : 'Your Name *' ?>" class="px-3.5 py-2.5 rounded-lg border border-slate-300 outline-none focus:border-navy">
-                        <input type="tel" name="phone" required placeholder="<?= is_bn() ? 'মোবাইল নম্বর *' : 'Mobile Number *' ?>" class="px-3.5 py-2.5 rounded-lg border border-slate-300 outline-none focus:border-navy">
+                        <input type="text" name="name" required placeholder="<?= is_bn() ? 'আপনার নাম *' : 'Your Name *' ?>" class="px-4 py-2.5 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-navy">
+                        <input type="tel" name="phone" required placeholder="<?= is_bn() ? 'মোবাইল নম্বর *' : 'Mobile Number *' ?>" class="px-4 py-2.5 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-navy">
                     </div>
-                    <input type="text" name="subject" placeholder="<?= is_bn() ? 'বিষয় (যেমন: OPG এক্স-রে বা ফ্ল্যাট তথ্য)' : 'Subject' ?>" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 outline-none focus:border-navy">
-                    <textarea name="message" rows="4" required placeholder="<?= is_bn() ? 'আপনার প্রশ্ন বা বার্তা লিখুন *' : 'Your message *' ?>" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 outline-none focus:border-navy"></textarea>
-                    <button type="submit" class="bg-navy hover:bg-navy-dark text-white font-heading font-bold text-sm px-6 py-3 rounded-lg">
+                    <input type="text" name="subject" placeholder="<?= is_bn() ? 'বিষয় (যেমন: OPG এক্স-রে বা সিরিয়াল তথ্য)' : 'Subject' ?>" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-navy">
+                    <textarea name="message" rows="4" required placeholder="<?= is_bn() ? 'আপনার প্রশ্ন বা বার্তা লিখুন *' : 'Your message *' ?>" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 outline-none focus:ring-2 focus:ring-navy"></textarea>
+                    <button type="submit" class="bg-navy hover:bg-navy-dark text-white font-heading font-bold text-sm px-7 py-3 rounded-xl transition cursor-pointer">
                         <?= is_bn() ? 'বার্তা পাঠান' : 'Send Message' ?>
                     </button>
                 </form>

@@ -16,13 +16,16 @@ if (!STATIC_EXPORT && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action']
     if (!verify_csrf($_POST['csrf_token'] ?? null)) {
         $errors[] = is_bn() ? 'নিরাপত্তা যাচাই ব্যর্থ হয়েছে।' : 'Security check failed.';
     } else {
-        $name     = trim((string) ($_POST['name'] ?? ''));
-        $phone    = trim((string) ($_POST['phone'] ?? ''));
-        $age      = trim((string) ($_POST['age'] ?? ''));
-        $service  = trim((string) ($_POST['service'] ?? ''));
-        $date     = trim((string) ($_POST['date'] ?? date('Y-m-d')));
-        $timeSlot = trim((string) ($_POST['time_slot'] ?? '10:00-13:00'));
-        $notes    = trim((string) ($_POST['notes'] ?? ''));
+        $name         = trim((string) ($_POST['name'] ?? ''));
+        $phone        = trim((string) ($_POST['phone'] ?? ''));
+        $waPhone      = trim((string) ($_POST['patient_whatsapp'] ?? ''));
+        $age          = trim((string) ($_POST['age'] ?? ''));
+        $service      = trim((string) ($_POST['service'] ?? ''));
+        $date         = trim((string) ($_POST['date'] ?? date('Y-m-d')));
+        $timeSlot     = trim((string) ($_POST['time_slot'] ?? '10:00-13:00'));
+        $priorTreat   = (($_POST['prior_treatment'] ?? 'no') === 'yes') ? 'yes' : 'no';
+        $priorDetails = trim((string) ($_POST['prior_doctor_details'] ?? ''));
+        $notes        = trim((string) ($_POST['notes'] ?? ''));
 
         if ($name === '') {
             $errors[] = is_bn() ? 'রোগীর নাম আবশ্যক।' : 'Patient name is required.';
@@ -30,25 +33,37 @@ if (!STATIC_EXPORT && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action']
         if (!is_valid_bd_phone($phone)) {
             $errors[] = is_bn() ? 'সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (017XXXXXXXX)।' : 'Valid 11-digit BD phone number is required.';
         }
+        if ($waPhone === '') {
+            $waPhone = $phone;
+        } elseif (!is_valid_bd_phone($waPhone)) {
+            $errors[] = is_bn() ? 'সঠিক ১১ ডিজিটের WhatsApp নম্বর দিন।' : 'Valid 11-digit WhatsApp number is required.';
+        }
         if ($age === '') {
             $errors[] = is_bn() ? 'রোগীর বয়স উল্লেখ করুন।' : 'Patient age is required.';
+        }
+        if ($priorTreat === 'yes' && $priorDetails === '') {
+            $errors[] = is_bn() ? 'পূর্বে অন্য ডাক্তার দেখিয়ে থাকলে তার সংক্ষিপ্ত বিবরণ লিখুন।' : 'Please enter prior treatment details.';
         }
 
         if (empty($errors)) {
             $bookedRecord = create_appointment([
-                'name'      => $name,
-                'phone'     => $phone,
-                'age'       => $age,
-                'service'   => $service,
-                'date'      => $date,
-                'time_slot' => $timeSlot,
-                'notes'     => $notes,
+                'name'                 => $name,
+                'phone'                => $phone,
+                'patient_whatsapp'     => $waPhone,
+                'age'                  => $age,
+                'service'              => $service,
+                'date'                 => $date,
+                'time_slot'            => $timeSlot,
+                'prior_treatment'      => $priorTreat,
+                'prior_doctor_details' => $priorDetails,
+                'notes'                => $notes,
             ]);
         }
     }
 }
 
-$slots = get_time_slots();
+$slots  = get_time_slots();
+$waIntl = (string) clinic_cfg('whatsapp_intl', CLINIC_CONFIG['whatsapp_intl']);
 require __DIR__ . '/includes/header.php';
 ?>
 
@@ -64,10 +79,16 @@ require __DIR__ . '/includes/header.php';
 
         <?php if ($bookedRecord !== null):
             $slotLabel = $slots[$bookedRecord['time_slot']][APP_LANG] ?? $bookedRecord['time_slot'];
+            $priorTxtBn = ($bookedRecord['prior_treatment'] ?? 'no') === 'yes' ? 'হ্যাঁ' : 'না';
+            $priorTxtEn = ($bookedRecord['prior_treatment'] ?? 'no') === 'yes' ? 'Yes' : 'No';
             $waMsg = is_bn()
-                ? "আসসালামু আলাইকুম, আমি লালবাগ ডেন্টাল কেয়ার ও ক্লিনিকে সিরিয়াল বুক করেছি।\nসিরিয়াল কোড: {$bookedRecord['serial_code']}\nটোকেন: #{$bookedRecord['token_number']}\nনাম: {$bookedRecord['name']}\nমোবাইল: {$bookedRecord['phone']}\nসেবা: {$bookedRecord['service']}\nতারিখ: {$bookedRecord['date']} ({$slotLabel})"
-                : "Assalamu Alaikum, I booked an appointment at Lalbagh Dental Care & Clinic.\nSerial: {$bookedRecord['serial_code']}\nToken: #{$bookedRecord['token_number']}\nPatient: {$bookedRecord['name']}\nPhone: {$bookedRecord['phone']}\nService: {$bookedRecord['service']}\nDate: {$bookedRecord['date']} ({$slotLabel})";
-            $waUrl = 'https://wa.me/' . CLINIC_CONFIG['whatsapp_intl'] . '?text=' . rawurlencode($waMsg);
+                ? "আসসালামু আলাইকুম, আমি লালবাগ ডেন্টাল কেয়ার ও ক্লিনিকে সিরিয়াল বুক করেছি।\nসিরিয়াল কোড: {$bookedRecord['serial_code']}\nটোকেন: #{$bookedRecord['token_number']}\nনাম: {$bookedRecord['name']}\nমোবাইল: {$bookedRecord['phone']}\nWhatsApp: {$bookedRecord['patient_whatsapp']}\nসেবা: {$bookedRecord['service']}\nতারিখ: {$bookedRecord['date']} ({$slotLabel})\nপূর্বে চিকিৎসা: {$priorTxtBn}"
+                  . (!empty($bookedRecord['prior_doctor_details']) ? "\nপূর্বের বিবরণ: {$bookedRecord['prior_doctor_details']}" : '')
+                  . (!empty($bookedRecord['notes']) ? "\nসমস্যা: {$bookedRecord['notes']}" : '')
+                : "Assalamu Alaikum, I booked an appointment at Lalbagh Dental Care & Clinic.\nSerial: {$bookedRecord['serial_code']}\nToken: #{$bookedRecord['token_number']}\nPatient: {$bookedRecord['name']}\nPhone: {$bookedRecord['phone']}\nWhatsApp: {$bookedRecord['patient_whatsapp']}\nService: {$bookedRecord['service']}\nDate: {$bookedRecord['date']} ({$slotLabel})\nPrior Treatment: {$priorTxtEn}"
+                  . (!empty($bookedRecord['prior_doctor_details']) ? "\nPrior Details: {$bookedRecord['prior_doctor_details']}" : '')
+                  . (!empty($bookedRecord['notes']) ? "\nSymptoms: {$bookedRecord['notes']}" : '');
+            $waUrl = 'https://wa.me/' . $waIntl . '?text=' . rawurlencode($waMsg);
         ?>
             <div class="bg-white rounded-xl border border-paperBorder shadow-sm p-6 sm:p-8 print-only-card">
                 <div class="pb-5 border-b border-dashed border-slate-300 flex items-center justify-between gap-4">
@@ -86,9 +107,16 @@ require __DIR__ . '/includes/header.php';
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 py-5 text-sm">
                     <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'সিরিয়াল কোড' : 'Serial Code' ?></span><strong class="text-navy text-base"><?= e($bookedRecord['serial_code']) ?></strong></div>
                     <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'রোগীর নাম' : 'Patient' ?></span><strong><?= e($bookedRecord['name']) ?></strong></div>
-                    <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'মোবাইল' : 'Phone' ?></span><strong><?= e($bookedRecord['phone']) ?></strong></div>
+                    <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'মোবাইল / WhatsApp' : 'Mobile / WhatsApp' ?></span><strong><?= e($bookedRecord['phone']) ?> / <?= e($bookedRecord['patient_whatsapp']) ?></strong></div>
                     <div class="p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'সেবা' : 'Service' ?></span><strong><?= e($bookedRecord['service']) ?></strong></div>
                     <div class="sm:col-span-2 p-3 bg-paper border border-paperBorder rounded-lg"><span class="text-inkMuted block text-xs"><?= is_bn() ? 'তারিখ ও সময়' : 'Date & Slot' ?></span><strong><?= e($bookedRecord['date']) ?> • <?= e($slotLabel) ?></strong></div>
+                    <div class="sm:col-span-2 p-3 bg-paper border border-paperBorder rounded-lg">
+                        <span class="text-inkMuted block text-xs"><?= is_bn() ? 'পূর্বের চিকিৎসা' : 'Prior Treatment' ?></span>
+                        <strong><?= is_bn() ? $priorTxtBn : $priorTxtEn ?></strong>
+                        <?php if (!empty($bookedRecord['prior_doctor_details'])): ?>
+                            <span class="block text-xs text-inkMuted mt-1"><?= e($bookedRecord['prior_doctor_details']) ?></span>
+                        <?php endif; ?>
+                    </div>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 pt-2 no-print">

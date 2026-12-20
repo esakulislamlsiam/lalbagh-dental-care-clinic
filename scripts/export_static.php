@@ -55,5 +55,8 @@ function copy_dir(string $src, string $dst): void
 }
 
 copy_dir($rootDir . DIRECTORY_SEPARATOR . 'assets', $outDir . DIRECTORY_SEPARATOR . 'assets');
+if (is_dir($rootDir . DIRECTORY_SEPARATOR . 'uploads')) {
+    copy_dir($rootDir . DIRECTORY_SEPARATOR . 'uploads', $outDir . DIRECTORY_SEPARATOR . 'uploads');
+}
 file_put_contents($outDir . DIRECTORY_SEPARATOR . '.nojekyll', '');
 echo "Static export complete in {$outDir}\n";

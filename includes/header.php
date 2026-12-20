@@ -5,6 +5,11 @@ $activePage = $activePage ?? 'home';
 $pageTitle  = $pageTitle ?? (t('brandName') . ' | ' . t('brandSub'));
 $status     = get_clinic_status();
 $isStatic   = STATIC_EXPORT;
+$phonePrim  = (string) clinic_cfg('phone_primary', CLINIC_CONFIG['phone_primary']);
+$phonePrimF = (string) clinic_cfg('phone_primary_fmt', CLINIC_CONFIG['phone_primary_fmt']);
+$phoneSec   = (string) clinic_cfg('phone_sec', CLINIC_CONFIG['phone_sec']);
+$phoneSecF  = (string) clinic_cfg('phone_sec_fmt', CLINIC_CONFIG['phone_sec_fmt']);
+$waIntl     = (string) clinic_cfg('whatsapp_intl', CLINIC_CONFIG['whatsapp_intl']);
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(APP_LANG) ?>" class="scroll-smooth">
@@ -14,7 +19,7 @@ $isStatic   = STATIC_EXPORT;
     <title><?= e($pageTitle) ?></title>
     <meta name="description" content="<?= e(t('brandName') . ' — ' . t('heroDesc')) ?>">
 
-    <!-- Google Fonts: Hind Siliguri, Noto Sans Bengali & Inter -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -66,7 +71,37 @@ $isStatic   = STATIC_EXPORT;
             background: #0B3B82;
         }
 
-        /* Pixel-accurate Before / After Photo Comparison Slider using clip-path */
+        /* Hero Banner Slider */
+        .hero-slider-viewport {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-slide {
+            display: none;
+            animation: slideFade 0.55s ease;
+        }
+        .hero-slide.is-active {
+            display: block;
+        }
+        @keyframes slideFade {
+            from { opacity: 0.35; transform: translateX(14px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #CBD5E1;
+            transition: all 0.25s ease;
+            border: 0;
+            cursor: pointer;
+        }
+        .slider-dot.is-active {
+            width: 28px;
+            background: #0B3B82;
+        }
+
+        /* Before / After Photo Comparison Slider */
         .ba-container {
             position: relative;
             width: 100%;
@@ -126,6 +161,10 @@ $isStatic   = STATIC_EXPORT;
             margin: 0;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .hero-slide { animation: none; }
+        }
+
         @media print {
             .no-print { display: none !important; }
             body { background: #fff !important; padding: 0 !important; }
@@ -136,9 +175,9 @@ $isStatic   = STATIC_EXPORT;
 <body class="lang-<?= e(APP_LANG) ?> bg-paper text-ink antialiased pb-20 md:pb-0 flex flex-col min-h-screen"
       data-static-mode="<?= $isStatic ? '1' : '0' ?>"
       data-lang="<?= e(APP_LANG) ?>"
-      data-wa-number="<?= e(CLINIC_CONFIG['whatsapp_intl']) ?>">
+      data-wa-number="<?= e($waIntl) ?>">
 
-    <!-- ==================== SIMPLE CLINIC NOTICE BAR ==================== -->
+    <!-- Top Live Notice + Direct Call & WhatsApp -->
     <div class="bg-navy-dark text-slate-100 text-xs py-2 px-4 no-print">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
@@ -146,37 +185,48 @@ $isStatic   = STATIC_EXPORT;
                 <span><?= e(is_bn() ? $status['label_bn'] : $status['label_en']) ?></span>
             </div>
             <div class="hidden sm:flex items-center gap-4">
-                <a href="tel:<?= e(CLINIC_CONFIG['phone_primary']) ?>" class="font-semibold text-emerald-300 hover:underline"><?= e(CLINIC_CONFIG['phone_primary_fmt']) ?></a>
+                <a href="tel:<?= e($phonePrim) ?>" class="font-semibold text-emerald-300 hover:underline">
+                    <i class="fa-solid fa-phone mr-1"></i><?= e($phonePrimF) ?>
+                </a>
                 <span class="text-white/30">•</span>
-                <a href="tel:<?= e(CLINIC_CONFIG['phone_sec']) ?>" class="font-semibold text-emerald-300 hover:underline"><?= e(CLINIC_CONFIG['phone_sec_fmt']) ?></a>
+                <a href="tel:<?= e($phoneSec) ?>" class="font-semibold text-emerald-300 hover:underline"><?= e($phoneSecF) ?></a>
+                <span class="text-white/30">•</span>
+                <a href="https://wa.me/<?= e($waIntl) ?>" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-emerald-300">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>WhatsApp
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- ==================== CLEAN HEADER NAVBAR ==================== -->
+    <!-- Sticky Header Navbar -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-paperBorder no-print">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between py-3">
-                <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-3">
+            <div class="flex items-center justify-between py-3 gap-3">
+                <a href="<?= e(page_url('home')) ?>" class="flex items-center gap-3 min-w-0">
                     <div class="w-10 h-10 rounded-lg bg-navy text-white flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-tooth text-lg"></i>
                     </div>
-                    <div class="leading-tight">
-                        <span class="block font-heading font-bold text-base sm:text-xl text-brickAlert"><?= e(t('brandName')) ?></span>
-                        <span class="block text-xs text-inkMuted"><?= e(t('brandSub')) ?></span>
+                    <div class="leading-tight min-w-0">
+                        <span class="block font-heading font-bold text-base sm:text-xl text-brickAlert truncate"><?= e(t('brandName')) ?></span>
+                        <span class="block text-xs text-inkMuted truncate"><?= e(t('brandSub')) ?></span>
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex items-center space-x-6 font-heading font-semibold text-sm text-inkMuted">
+                <nav class="hidden lg:flex items-center space-x-5 font-heading font-semibold text-sm text-inkMuted">
                     <a href="<?= e(page_url('home')) ?>" class="nav-link <?= $activePage === 'home' ? 'active' : '' ?> hover:text-navy"><?= e(t('navHome')) ?></a>
+                    <a href="<?= e(page_url('home')) ?>#clinic-info" class="nav-link hover:text-navy"><?= is_bn() ? 'ক্লিনিক তথ্য' : 'Clinic Info' ?></a>
                     <a href="<?= e(page_url('services')) ?>" class="nav-link <?= $activePage === 'services' ? 'active' : '' ?> hover:text-navy"><?= e(t('navServices')) ?></a>
-                    <a href="<?= e(page_url('home')) ?>#results" class="nav-link hover:text-navy"><?= e(t('navResults')) ?></a>
                     <a href="<?= e(page_url('appointment')) ?>" class="nav-link <?= $activePage === 'appointment' ? 'active' : '' ?> hover:text-navy"><?= e(t('navAppointment')) ?></a>
                     <a href="<?= e(page_url('track')) ?>" class="nav-link <?= $activePage === 'track' ? 'active' : '' ?> hover:text-navy"><?= e(t('navTrack')) ?></a>
                     <a href="<?= e(page_url('contact')) ?>" class="nav-link <?= $activePage === 'contact' ? 'active' : '' ?> hover:text-navy"><?= e(t('navContact')) ?></a>
                 </nav>
 
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://wa.me/<?= e($waIntl) ?>" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-1.5 bg-clinicGreen hover:bg-clinicGreen-dark text-white font-heading font-semibold text-xs px-3 py-2 rounded-lg transition-colors">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>WhatsApp</span>
+                    </a>
                     <a href="<?= e(lang_switch_url(is_bn() ? 'en' : 'bn', $activePage)) ?>"
                        class="inline-flex items-center gap-1.5 bg-paper hover:bg-slate-200 text-ink border border-paperBorder font-heading font-semibold text-xs px-3 py-2 rounded-lg transition-colors">
                         <i class="fa-solid fa-globe text-navy"></i>
@@ -197,13 +247,14 @@ $isStatic   = STATIC_EXPORT;
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-paperBorder">
             <div class="px-4 py-3 space-y-1 font-heading font-semibold text-sm">
                 <a href="<?= e(page_url('home')) ?>" class="block px-3 py-2.5 rounded-lg hover:bg-paper"><?= e(t('navHome')) ?></a>
+                <a href="<?= e(page_url('home')) ?>#clinic-info" class="block px-3 py-2.5 rounded-lg hover:bg-paper"><?= is_bn() ? 'ক্লিনিক তথ্য' : 'Clinic Info' ?></a>
                 <a href="<?= e(page_url('services')) ?>" class="block px-3 py-2.5 rounded-lg hover:bg-paper"><?= e(t('navServices')) ?></a>
                 <a href="<?= e(page_url('appointment')) ?>" class="block px-3 py-2.5 rounded-lg hover:bg-paper text-navy"><?= e(t('navAppointment')) ?></a>
                 <a href="<?= e(page_url('track')) ?>" class="block px-3 py-2.5 rounded-lg hover:bg-paper"><?= e(t('navTrack')) ?></a>
                 <a href="<?= e(page_url('contact')) ?>" class="block px-3 py-2.5 rounded-lg hover:bg-paper"><?= e(t('navContact')) ?></a>
                 <?php if (!$isStatic): ?>
-                    <a href="admin.php" class="block px-3 py-2.5 rounded-lg hover:bg-paper text-inkMuted text-xs border-t border-paperBorder mt-1 pt-2.5">
-                        <?= is_bn() ? 'ক্লিনিক অ্যাডমিন' : 'Clinic Admin' ?>
+                    <a href="admin.php" class="block px-3 py-2.5 rounded-lg hover:bg-paper text-clinicGreen text-xs border-t border-paperBorder mt-1 pt-2.5">
+                        <i class="fa-solid fa-sliders mr-1"></i><?= is_bn() ? 'ক্লিনিক ড্যাশবোর্ড (CMS)' : 'Clinic CMS Dashboard' ?>
                     </a>
                 <?php endif; ?>
             </div>

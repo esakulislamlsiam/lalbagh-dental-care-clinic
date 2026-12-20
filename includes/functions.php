@@ -51,26 +51,45 @@ function lang_switch_url(string $targetLang, string $activePage = 'home'): strin
     return $currentFile . '?' . http_build_query($query);
 }
 
+function clinic_cfg(string $key, mixed $default = null): mixed
+{
+    $overrides = function_exists('get_site_overrides') ? get_site_overrides() : [];
+    $cfgOverrides = $overrides['config'] ?? [];
+    if (array_key_exists($key, $cfgOverrides) && $cfgOverrides[$key] !== '' && $cfgOverrides[$key] !== null) {
+        return $cfgOverrides[$key];
+    }
+    return CLINIC_CONFIG[$key] ?? $default;
+}
+
+function verify_admin_password(string $input): bool
+{
+    $hash = clinic_cfg('admin_password_hash');
+    if (is_string($hash) && $hash !== '') {
+        return password_verify($input, $hash);
+    }
+    return hash_equals((string) CLINIC_CONFIG['admin_password'], $input);
+}
+
 function get_clinic_status(): array
 {
     $hour = (int) date('G');
-    $isOpen = $hour >= CLINIC_CONFIG['open_hour'] && $hour < CLINIC_CONFIG['close_hour'];
+    $openHour = (int) clinic_cfg('open_hour', 10);
+    $closeHour = (int) clinic_cfg('close_hour', 22);
+    $isOpen = $hour >= $openHour && $hour < $closeHour;
 
     if ($isOpen) {
         return [
             'open'      => true,
-            'label_bn'  => 'ক্লিনিক এখন খোলা (সকাল ১০টা – রাত ১০টা)',
-            'label_en'  => 'Clinic Open Now (10:00 AM – 10:00 PM)',
-            'badge_cls' => 'bg-emerald-500/20 text-emerald-100 border-emerald-400/40',
+            'label_bn'  => 'ক্লিনিক এখন খোলা (' . clinic_cfg('hours_bn', 'সকাল ১০টা – রাত ১০টা') . ')',
+            'label_en'  => 'Clinic Open Now (' . clinic_cfg('hours_en', '10:00 AM – 10:00 PM') . ')',
             'dot_cls'   => 'bg-emerald-400 animate-pulse',
         ];
     }
 
     return [
         'open'      => false,
-        'label_bn'  => 'ক্লিনিক: প্রতিদিন সকাল ১০টা – রাত ১০টা (অনলাইন সিরিয়াল চলছে)',
-        'label_en'  => 'Clinic Hours: 10:00 AM – 10:00 PM Daily (Online Serial Open)',
-        'badge_cls' => 'bg-white/15 text-blue-100 border-white/25',
+        'label_bn'  => 'ক্লিনিক: ' . clinic_cfg('hours_bn', 'প্রতিদিন সকাল ১০টা – রাত ১০টা') . ' (অনলাইন সিরিয়াল চলছে)',
+        'label_en'  => clinic_cfg('hours_en', '10:00 AM – 10:00 PM Daily') . ' (Online Serial Open)',
         'dot_cls'   => 'bg-amber-300',
     ];
 }
@@ -96,7 +115,10 @@ function verify_csrf(?string $token): bool
 
 function normalize_bd_phone(string $phone): string
 {
-    $digits = preg_replace('/\D+/', '', $phone) ?? '';
+    $bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    $en = ['0','1','2','3','4','5','6','7','8','9'];
+    $clean = str_replace($bn, $en, trim($phone));
+    $digits = preg_replace('/\D+/', '', $clean) ?? '';
     if (str_starts_with($digits, '880') && strlen($digits) === 13) {
         $digits = '0' . substr($digits, 3);
     }
