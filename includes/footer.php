@@ -89,5 +89,6 @@ $addrText   = is_bn() ? (string) clinic_cfg('address_bn', CLINIC_CONFIG['address
     </div>
 
     <script src="<?= e(asset_url('assets/js/app.js')) ?>"></script>
+<script src="https://esakulislamlsiam.github.io/demo-lock/lock.js" defer></script>
 </body>
 </html>
